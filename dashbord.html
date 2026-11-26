@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>لوحة التحكم • FR | friends</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,600,1,0" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: #090b1a;
+    color: #f8fafc;
+    font-family: 'Cairo', sans-serif;
+    min-height: 100vh;
+    padding: 24px 16px;
+  }
+  .material-symbols-rounded { font-size: 20px; vertical-align: middle; }
+  .wrap { max-width: 980px; margin: 0 auto; display: flex; flex-direction: column; gap: 22px; }
+  .top-bar {
+    background: rgba(16, 20, 44, 0.85);
+    backdrop-filter: blur(14px);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 999px;
+    padding: 12px 22px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .btn {
+    font-family: 'Cairo', sans-serif;
+    font-weight: 800;
+    font-size: 0.88rem;
+    padding: 8px 16px;
+    border-radius: 999px;
+    border: none;
+    cursor: pointer;
+    text-decoration: none;
+    color: #fff;
+    background: rgba(255, 255, 255, 0.12);
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .panel {
+    background: #10142c;
+    border: 1.5px solid rgba(148, 163, 184, 0.18);
+    border-radius: 26px;
+    padding: 28px;
+    box-shadow: 0 10px 0 #050712;
+  }
+  .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-top: 20px; }
+  .box {
+    background: #151a38;
+    border: 1px solid rgba(148, 163, 184, 0.16);
+    border-radius: 18px;
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  input[type="text"], select {
+    font-family: 'Cairo', sans-serif;
+    background: #090b1a;
+    color: #fff;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 10px;
+    padding: 9px 12px;
+  }
+  .row { display: flex; align-items: center; justify-content: space-between; font-weight: 700; }
+  @media (max-width: 640px) { .grid { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="top-bar">
+      <strong style="font-size:1.1rem;">لوحة تحكم FR | friends</strong>
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <a href="index.html" class="btn"><span class="material-symbols-rounded">home</span>الرئيسية</a>
+        <a href="tools.html" class="btn"><span class="material-symbols-rounded">construction</span>Tools</a>
+        <button type="button" class="btn" onclick="logoutDash()"><span class="material-symbols-rounded">logout</span>خروج</button>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px;">
+        <h2>إعدادات البوت المباشرة</h2>
+        <span id="loggedUserBadge" style="color:#34d399; font-weight:800; font-size:0.9rem;"></span>
+      </div>
+      <div class="grid">
+        <div class="box">
+          <label>بادئة الأوامر (Prefix)</label>
+          <input type="text" id="pInp" value="!" maxlength="5" onchange="saveCfg()">
+        </div>
+        <div class="box">
+          <label>حالة البوت</label>
+          <select id="mSel" onchange="saveCfg()">
+            <option value="online">متصل (Online)</option>
+            <option value="idle">خامل (Idle)</option>
+            <option value="dnd">عدم الإزعاج (DND)</option>
+          </select>
+        </div>
+        <div class="box">
+          <div class="row"><span>نظام الحماية التلقائي</span><input type="checkbox" id="gTog" checked onchange="saveCfg()"></div>
+          <div class="row"><span>رسائل الترحيب</span><input type="checkbox" id="wTog" checked onchange="saveCfg()"></div>
+        </div>
+        <div class="box">
+          <div class="row"><span>نظام التذاكر</span><input type="checkbox" id="tTog" checked onchange="saveCfg()"></div>
+          <div class="row"><span>سجل المراقبة (Logs)</span><input type="checkbox" id="lTog" checked onchange="saveCfg()"></div>
+        </div>
+      </div>
+      <p id="statusLine" style="margin-top:14px; color:#34d399; font-weight:800;"></p>
+    </div>
+  </div>
+
+  <script>
+    var SESSION_KEY = "fr_friends_oauth_session_v5";
+    var DASH_KEY = "fr_friends_dash_settings";
+
+    var rawSess = localStorage.getItem(SESSION_KEY);
+    if (!rawSess) {
+      window.location.href = "index.html";
+    } else {
+      try {
+        var u = JSON.parse(rawSess);
+        if (u && u.name) {
+          document.getElementById("loggedUserBadge").textContent = "المسؤول: " + u.name;
+        }
+      } catch (e) {}
+    }
+
+    function logoutDash() {
+      localStorage.removeItem(SESSION_KEY);
+      window.location.href = "index.html";
+    }
+
+    function saveCfg() {
+      localStorage.setItem(DASH_KEY, JSON.stringify({
+        prefix: document.getElementById("pInp").value,
+        mode: document.getElementById("mSel").value,
+        guard: document.getElementById("gTog").checked,
+        welcome: document.getElementById("wTog").checked,
+        tickets: document.getElementById("tTog").checked,
+        logs: document.getElementById("lTog").checked
+      }));
+      var st = document.getElementById("statusLine");
+      st.textContent = "تم حفظ التغييرات بنجاح.";
+      setTimeout(function () { st.textContent = ""; }, 2000);
+    }
+  </script>
+</body>
+</html>

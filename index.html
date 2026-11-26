@@ -1,0 +1,1191 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FR | friends — المنصة الرسمية</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,600,1,0" rel="stylesheet">
+<style>
+  :root {
+    --bg-page: #090b1a;
+    --bg-card: #10142c;
+    --bg-card-alt: #151a38;
+    --border-soft: rgba(148, 163, 184, 0.18);
+    --text-main: #f8fafc;
+    --text-muted: #94a3b8;
+    --grad-brand: linear-gradient(135deg, #5d298c 0%, #4b479e 46%, #3a8bb3 78%, #3ec3c1 100%);
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    scroll-behavior: smooth;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html, body {
+    width: 100%;
+    min-height: 100vh;
+    background-color: var(--bg-page);
+    background-image:
+      radial-gradient(circle at 15% 10%, rgba(93, 41, 140, 0.24), transparent 42%),
+      radial-gradient(circle at 85% 22%, rgba(62, 195, 193, 0.15), transparent 45%);
+    color: var(--text-main);
+    font-family: 'Cairo', sans-serif;
+    overflow-x: hidden;
+  }
+
+  .material-symbols-rounded {
+    font-family: 'Material Symbols Rounded';
+    font-weight: normal;
+    font-style: normal;
+    font-size: 20px;
+    line-height: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    vertical-align: middle;
+    user-select: none;
+  }
+
+  .header-dock {
+    position: sticky;
+    top: 0;
+    z-index: 120;
+    width: 100%;
+    padding: 0;
+    transition: padding 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .header-dock.scrolled {
+    padding: 10px 14px 0;
+  }
+
+  .glass-header {
+    width: 100%;
+    max-width: 100%;
+    margin: 0 auto;
+    background: rgba(12, 16, 36, 0.74);
+    backdrop-filter: blur(18px) saturate(165%);
+    -webkit-backdrop-filter: blur(18px) saturate(165%);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 0px;
+    box-shadow: 0 10px 30px rgba(3, 4, 12, 0.42);
+    transition:
+      max-width 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+      border-radius 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+      background 0.35s ease,
+      box-shadow 0.35s ease,
+      border-color 0.35s ease;
+  }
+
+  .header-dock.scrolled .glass-header {
+    max-width: 980px;
+    border-radius: 999px;
+    background: rgba(16, 20, 44, 0.85);
+    border: 1px solid rgba(125, 211, 252, 0.28);
+    box-shadow: 0 14px 36px rgba(2, 4, 14, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+  }
+
+  .header-inner {
+    max-width: 1140px;
+    margin: 0 auto;
+    padding: 10px clamp(14px, 3vw, 26px);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .brand-lockup {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    color: #ffffff;
+  }
+
+  .brand-lockup img {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 1.5px solid rgba(125, 211, 252, 0.5);
+  }
+
+  .brand-lockup span {
+    font-size: 1.15rem;
+    font-weight: 900;
+  }
+
+  .nav-links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .nav-links a {
+    text-decoration: none;
+    color: var(--text-muted);
+    font-size: 0.88rem;
+    font-weight: 700;
+    padding: 6px 12px;
+    border-radius: 999px;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    transition: color 0.2s, background 0.2s;
+  }
+
+  .nav-links a:hover {
+    color: #ffffff;
+    background: rgba(255, 255, 255, 0.1);
+  }
+
+  .header-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .btn-login, .btn-dash {
+    font-family: 'Cairo', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 800;
+    padding: 7px 15px;
+    border-radius: 999px;
+    cursor: pointer;
+    border: none;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: transform 0.15s ease, filter 0.2s ease;
+  }
+
+  .btn-login {
+    background: rgba(255, 255, 255, 0.1);
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+  }
+
+  .btn-login:hover { background: rgba(255, 255, 255, 0.18); }
+
+  .btn-dash {
+    background: var(--grad-brand);
+    color: #ffffff;
+    box-shadow: 0 4px 14px rgba(58, 139, 179, 0.35);
+  }
+
+  .btn-dash:active { transform: scale(0.96); }
+
+  .user-chip {
+    display: none;
+    align-items: center;
+    gap: 7px;
+    background: rgba(52, 211, 153, 0.14);
+    border: 1px solid rgba(52, 211, 153, 0.35);
+    color: #a7f3d0;
+    padding: 4px 11px 4px 5px;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    font-weight: 800;
+  }
+
+  .user-chip img {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    object-fit: cover;
+  }
+
+  .user-chip.show { display: inline-flex; }
+
+  .ios-glass-lens {
+    position: fixed;
+    width: 148px;
+    height: 148px;
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 999;
+    left: 0;
+    top: 0;
+    transform: translate(-50%, -50%) scale(0.35);
+    opacity: 0;
+    background: radial-gradient(circle at 32% 28%, rgba(255, 255, 255, 0.36), rgba(125, 211, 252, 0.14) 55%, rgba(93, 41, 140, 0.18) 100%);
+    backdrop-filter: blur(12px) brightness(1.18) saturate(160%);
+    -webkit-backdrop-filter: blur(12px) brightness(1.18) saturate(160%);
+    border: 1.5px solid rgba(255, 255, 255, 0.55);
+    box-shadow:
+      0 18px 40px rgba(0, 0, 0, 0.45),
+      inset 0 2px 10px rgba(255, 255, 255, 0.65),
+      inset 0 -6px 14px rgba(56, 189, 248, 0.25);
+    transition: opacity 0.22s ease, transform 0.26s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  .ios-glass-lens.active {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+
+  .hold-target {
+    transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+    user-select: none;
+  }
+
+  .hold-target.is-held {
+    transform: scale(0.975);
+  }
+
+  .page-wrap {
+    width: 100%;
+    max-width: 1140px;
+    margin: 0 auto;
+    padding: clamp(20px, 3.5vw, 40px) clamp(14px, 3vw, 28px);
+    display: flex;
+    flex-direction: column;
+    gap: clamp(28px, 4vw, 48px);
+  }
+
+  .hero-perspective { perspective: 1200px; }
+
+  .hero-3d-banner {
+    position: relative;
+    border-radius: 28px;
+    background: linear-gradient(180deg, #5d298c 0%, #4b479e 42%, #3a8bb3 74%, #3ec3c1 100%);
+    padding: clamp(28px, 4.5vw, 52px);
+    color: #ffffff;
+    box-shadow:
+      0 12px 0 #2e1f63,
+      0 24px 48px rgba(0, 0, 0, 0.45),
+      inset 0 2px 6px rgba(255, 255, 255, 0.32);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: clamp(20px, 4vw, 44px);
+    transform-style: preserve-3d;
+    transition: transform 0.14s ease-out;
+    cursor: grab;
+    overflow: hidden;
+    touch-action: pan-y;
+    user-select: none;
+  }
+
+  .hero-3d-banner:active { cursor: grabbing; }
+
+  .spotlight {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: radial-gradient(circle 280px at var(--mx, 50%) var(--my, 50%), rgba(255, 255, 255, 0.25), transparent 70%);
+    opacity: 0;
+    transition: opacity 0.25s ease;
+    z-index: 1;
+  }
+
+  .hero-3d-banner:hover .spotlight,
+  .hero-3d-banner.is-touching .spotlight { opacity: 1; }
+
+  .hero-copy {
+    position: relative;
+    z-index: 2;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    transform: translateZ(35px);
+  }
+
+  .hero-copy h1 {
+    font-size: clamp(2rem, 5vw, 3.7rem);
+    font-weight: 900;
+    line-height: 1.15;
+    text-shadow: 0 4px 0 rgba(26, 17, 64, 0.35);
+  }
+
+  .hero-copy .sub-line {
+    font-size: clamp(1.25rem, 2.8vw, 2.1rem);
+    font-weight: 800;
+    color: rgba(255, 255, 255, 0.95);
+  }
+
+  .hero-cta-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 8px;
+  }
+
+  .hero-btn-primary, .hero-btn-ghost {
+    font-family: 'Cairo', sans-serif;
+    font-size: 0.96rem;
+    font-weight: 800;
+    padding: 10px 22px;
+    border-radius: 14px;
+    cursor: pointer;
+    text-decoration: none;
+    border: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: transform 0.18s ease;
+  }
+
+  .hero-btn-primary {
+    background: #ffffff;
+    color: #2e1f63;
+    box-shadow: 0 6px 0 #cbd5e1;
+  }
+
+  .hero-btn-ghost {
+    background: rgba(11, 13, 36, 0.35);
+    color: #ffffff;
+    border: 1.5px solid rgba(255, 255, 255, 0.4);
+    box-shadow: 0 6px 0 rgba(15, 23, 42, 0.35);
+  }
+
+  .hero-btn-primary:hover, .hero-btn-ghost:hover { transform: translateY(-2px); }
+
+  .discord-cube-3d {
+    position: relative;
+    z-index: 2;
+    width: clamp(110px, 15vw, 165px);
+    height: clamp(110px, 15vw, 165px);
+    border-radius: 32px;
+    background: linear-gradient(145deg, #6d79ff 0%, #4e58d8 65%, #3b43b5 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transform: translateZ(55px) rotate(-4deg);
+    transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1);
+    box-shadow:
+      10px 12px 0 #2e3494,
+      0 22px 36px rgba(7, 8, 18, 0.45),
+      inset 0 2px 5px rgba(255, 255, 255, 0.45);
+  }
+
+  .discord-cube-3d.pop { transform: translateZ(75px) scale(1.14) rotate(6deg); }
+  .discord-cube-3d svg { width: 64%; height: 64%; fill: #ffffff; }
+
+  .ripple {
+    position: absolute;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.35);
+    transform: scale(0);
+    animation: rippleAnim 0.65s ease-out forwards;
+    pointer-events: none;
+    z-index: 3;
+  }
+
+  @keyframes rippleAnim {
+    to { transform: scale(4); opacity: 0; }
+  }
+
+  .about-panel-3d {
+    border-radius: 28px;
+    background: var(--bg-card);
+    border: 1.5px solid var(--border-soft);
+    padding: clamp(24px, 4vw, 44px);
+    box-shadow: 0 10px 0 #050712, 0 22px 40px rgba(0, 0, 0, 0.35);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: clamp(20px, 4vw, 40px);
+  }
+
+  .about-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .section-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    width: fit-content;
+    padding: 5px 14px;
+    border-radius: 999px;
+    font-size: 0.85rem;
+    font-weight: 800;
+    background: rgba(129, 140, 248, 0.16);
+    color: #c4b5fd;
+    border: 1px solid rgba(167, 139, 250, 0.3);
+  }
+
+  .beta-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-size: 0.75rem;
+    font-weight: 900;
+    background: rgba(250, 204, 21, 0.16);
+    color: #fde047;
+    border: 1px solid rgba(250, 204, 21, 0.38);
+  }
+
+  .section-heading {
+    font-size: clamp(1.6rem, 3.4vw, 2.5rem);
+    font-weight: 900;
+    color: #ffffff;
+  }
+
+  .section-desc {
+    font-size: 1rem;
+    font-weight: 700;
+    line-height: 1.85;
+    color: var(--text-muted);
+    max-width: 680px;
+  }
+
+  .logo-emblem-3d {
+    width: clamp(120px, 16vw, 175px);
+    height: clamp(120px, 16vw, 175px);
+    border-radius: 30px;
+    background: #070812;
+    padding: 5px;
+    flex-shrink: 0;
+    transform: perspective(700px) rotateY(-12deg) rotateX(6deg);
+    border: 2px solid rgba(125, 211, 252, 0.35);
+    box-shadow: 9px 11px 0 #2e1f63, 0 20px 36px rgba(0, 0, 0, 0.45);
+  }
+
+  .logo-emblem-3d img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 25px;
+    display: block;
+  }
+
+  .features-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+  }
+
+  .feature-box-3d {
+    background: var(--bg-card);
+    border: 1.5px solid var(--border-soft);
+    border-radius: 22px;
+    padding: 24px;
+    box-shadow: 0 8px 0 #050712, 0 16px 28px rgba(0, 0, 0, 0.3);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .feature-icon-pill {
+    width: 46px;
+    height: 46px;
+    border-radius: 14px;
+    background: var(--grad-brand);
+    color: #ffffff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 0 #2b1d5e;
+  }
+
+  .feature-box-3d h3 { font-size: 1.15rem; font-weight: 900; color: #ffffff; }
+  .feature-box-3d p { font-size: 0.92rem; font-weight: 700; line-height: 1.75; color: var(--text-muted); }
+
+  .tools-banner-3d {
+    border-radius: 28px;
+    background: linear-gradient(135deg, #131836 0%, #1b224a 100%);
+    border: 1.5px solid rgba(56, 189, 248, 0.28);
+    padding: clamp(24px, 4vw, 42px);
+    box-shadow: 0 10px 0 #070918, 0 22px 42px rgba(0, 0, 0, 0.4);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+  }
+
+  .tools-info {
+    flex: 1;
+    min-width: 260px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .tools-open-btn {
+    background: var(--grad-brand);
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 1rem;
+    font-weight: 900;
+    padding: 13px 26px;
+    border-radius: 16px;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    box-shadow: 0 6px 0 #2e1f63, 0 14px 26px rgba(58, 139, 179, 0.3);
+    transition: transform 0.18s ease;
+  }
+
+  .tools-open-btn:hover { transform: translateY(-2px); }
+
+  .devs-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+
+  .dev-card-3d {
+    background: var(--bg-card);
+    border: 1.5px solid var(--border-soft);
+    border-radius: 24px;
+    padding: 28px 22px;
+    box-shadow: 0 9px 0 #050712, 0 18px 32px rgba(0, 0, 0, 0.35);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 12px;
+  }
+
+  .dev-avatar {
+    position: relative;
+    width: 94px;
+    height: 94px;
+    border-radius: 26px;
+    background: #070812;
+    padding: 3px;
+    border: 2px solid rgba(255, 255, 255, 0.16);
+  }
+
+  .dev-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 22px;
+    display: block;
+  }
+
+  .verified-badge {
+    position: absolute;
+    bottom: -7px;
+    left: -7px;
+    width: 30px;
+    height: 30px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--bg-card);
+    border: 2px solid rgba(255, 255, 255, 0.15);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.45);
+  }
+
+  .verified-badge .material-symbols-rounded { font-size: 21px; }
+  .badge-gold { color: #facc15; }
+  .badge-blue { color: #38bdf8; }
+  .badge-purple { color: #c084fc; }
+
+  .dev-name-row {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 1.25rem;
+    font-weight: 900;
+    color: #ffffff;
+  }
+
+  .dev-role {
+    font-size: 0.85rem;
+    font-weight: 800;
+    padding: 3px 14px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.08);
+    color: #e2e8f0;
+  }
+
+  .dev-bio {
+    font-size: 0.92rem;
+    font-weight: 700;
+    line-height: 1.75;
+    color: var(--text-muted);
+    flex: 1;
+  }
+
+  .dm-link {
+    width: 100%;
+    text-decoration: none;
+    background: var(--bg-card-alt);
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    padding: 10px 14px;
+    border-radius: 12px;
+    font-size: 0.92rem;
+    font-weight: 800;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    transition: background 0.2s ease;
+  }
+
+  .dm-link:hover { background: var(--grad-brand); }
+
+  .footer-3d {
+    border-radius: 28px;
+    background: var(--grad-brand);
+    padding: clamp(26px, 4vw, 44px) clamp(20px, 3.5vw, 38px) 22px;
+    color: #ffffff;
+    box-shadow: 0 11px 0 #2e1f63, 0 22px 42px rgba(0, 0, 0, 0.42);
+  }
+
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr 1fr;
+    gap: 24px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.22);
+  }
+
+  .footer-links {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 10px;
+  }
+
+  .footer-links a {
+    text-decoration: none;
+    color: #ffffff;
+    font-size: 0.92rem;
+    font-weight: 700;
+    width: fit-content;
+    padding: 6px 12px;
+    border-radius: 10px;
+    background: rgba(11, 13, 36, 0.28);
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .footer-bottom {
+    padding-top: 16px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    font-size: 0.88rem;
+    font-weight: 700;
+  }
+
+  @media (max-width: 920px) {
+    .hero-3d-banner, .about-panel-3d {
+      flex-direction: column;
+      text-align: center;
+    }
+    .section-tag { align-self: center; }
+    .hero-cta-row { justify-content: center; }
+    .features-grid, .devs-grid { grid-template-columns: repeat(2, 1fr); }
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+  }
+
+  @media (max-width: 620px) {
+    .features-grid, .devs-grid, .footer-grid { grid-template-columns: 1fr; }
+    .nav-links { display: none; }
+  }
+</style>
+</head>
+<body>
+
+  <div class="ios-glass-lens" id="iosGlassLens"></div>
+
+  <div class="header-dock" id="headerDock">
+    <header class="glass-header">
+      <div class="header-inner">
+        <a href="#top" class="brand-lockup">
+          <img src="https://i.ibb.co/0pG6tYzb/1795313824058.jpg" alt="شعار FR friends">
+          <span>FR | friends</span>
+        </a>
+
+        <nav class="nav-links">
+          <a href="#about"><span class="material-symbols-rounded">info</span>من نحن</a>
+          <a href="tools.html"><span class="material-symbols-rounded">construction</span>Tools</a>
+          <a href="#developers"><span class="material-symbols-rounded">group</span>المطورين</a>
+        </nav>
+
+        <div class="header-actions">
+          <span class="user-chip" id="userChip">
+            <img id="userChipAvatar" src="https://i.ibb.co/0pG6tYzb/1795313824058.jpg" alt="">
+            <strong id="userChipName">-</strong>
+          </span>
+          <button type="button" class="btn-login" id="headerLoginBtn" onclick="startDiscordOAuth()">
+            <span class="material-symbols-rounded">login</span>
+            تسجيل دخول
+          </button>
+          <button type="button" class="btn-dash" onclick="goToDashboardPage()">
+            <span class="material-symbols-rounded">dashboard</span>
+            لوحة التحكم
+          </button>
+        </div>
+      </div>
+    </header>
+  </div>
+
+  <main class="page-wrap" id="top">
+
+    <section class="hero-perspective">
+      <div class="hero-3d-banner hold-target" id="heroBanner">
+        <div class="spotlight"></div>
+        <div class="hero-copy">
+          <h1>تبدء مغامرتك علي</h1>
+          <div class="sub-line">ديسكورد مع الأصدقاء • FR | friends</div>
+          <div class="hero-cta-row">
+            <button type="button" class="hero-btn-primary" onclick="goToDashboardPage()">
+              <span class="material-symbols-rounded">dashboard</span>
+              لوحة التحكم
+            </button>
+            <a href="tools.html" class="hero-btn-ghost">
+              <span class="material-symbols-rounded">construction</span>
+              فتح Tools <span class="beta-pill">BETA</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="discord-cube-3d" id="discordCube" aria-hidden="true">
+          <svg viewBox="0 0 127.14 96.36">
+            <path d="M107.7,8.07A105.15,105.15,0,0,0,81.47,0a72.06,72.06,0,0,0-3.36,6.83A97.68,97.68,0,0,0,49,6.83,72.37,72.37,0,0,0,45.64,0,105.89,105.89,0,0,0,19.39,8.09C2.79,32.65-1.71,56.6.54,80.21h0A105.73,105.73,0,0,0,32.71,96.36,77.7,77.7,0,0,0,39.6,85.25a68.42,68.42,0,0,1-10.85-5.18c.91-.66,1.8-1.34,2.66-2a75.57,75.57,0,0,0,64.32,0c.87.71,1.76,1.39,2.66,2a68.68,68.68,0,0,1-10.87,5.19,77,77,0,0,0,6.89,11.1A105.25,105.25,0,0,0,126.6,80.22h0C129.24,52.84,122.09,29.11,107.7,8.07ZM42.45,65.69C36.18,65.69,31,60,31,53s5-12.74,11.43-12.74S54,46,53.89,53,48.84,65.69,42.45,65.69Zm42.24,0C78.41,65.69,73.25,60,73.25,53s5-12.74,11.44-12.74S96.23,46,96.12,53,91.08,65.69,84.69,65.69Z"/>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <section id="about" style="display:flex; flex-direction:column; gap:20px;">
+      <div class="about-panel-3d hold-target">
+        <div class="about-content">
+          <span class="section-tag"><span class="material-symbols-rounded">auto_awesome</span>من نحن</span>
+          <h2 class="section-heading">فريق FR | friends لبوتات ديسكورد</h2>
+          <p class="section-desc">
+            نحن فريق <strong>FR | friends</strong> لتطوير وإدارة بوتات الديسكورد وتصميم تجربة متكاملة للسيرفرات تجمع بين الحماية والاستقرار وسهولة التحكم لمجتمع الأصدقاء.
+          </p>
+        </div>
+
+        <div class="logo-emblem-3d">
+          <img src="https://i.ibb.co/0pG6tYzb/1795313824058.jpg" alt="شعار FR friends">
+        </div>
+      </div>
+
+      <div class="features-grid">
+        <div class="feature-box-3d hold-target">
+          <div class="feature-icon-pill"><span class="material-symbols-rounded">shield</span></div>
+          <h3>حماية واستقرار</h3>
+          <p>أنظمة حماية وتنظيم مستمرة للحفاظ على أمان السيرفر وسلاسة عمل الأوامر.</p>
+        </div>
+        <div class="feature-box-3d hold-target">
+          <div class="feature-icon-pill"><span class="material-symbols-rounded">terminal</span></div>
+          <h3>برمجة وتطوير</h3>
+          <p>تحديثات مستمرة للبوت ولوحة التحكم لتناسب احتياجات السيرفرات الحديثة.</p>
+        </div>
+        <div class="feature-box-3d hold-target">
+          <div class="feature-icon-pill"><span class="material-symbols-rounded">groups</span></div>
+          <h3>مجتمع الأصدقاء</h3>
+          <p>فريق متعاون يدعم السيرفرات ويوفر تجربة واضحة وسريعة للجميع.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="tools">
+      <div class="tools-banner-3d hold-target">
+        <div class="tools-info">
+          <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+            <span class="section-tag"><span class="material-symbols-rounded">build_circle</span>Tools</span>
+            <span class="beta-pill"><span class="material-symbols-rounded" style="font-size:15px;">science</span>BETA</span>
+          </div>
+          <h2 class="section-heading">كشف حسابات وأدوات المطورين</h2>
+          <p class="section-desc">
+            أداة كشف حسابات ومصاريف/إيرادات الفريق مع أدوات مساعدة مفيدة في نسخة تجريبية Beta.
+          </p>
+        </div>
+        <a href="tools.html" class="tools-open-btn">
+          <span class="material-symbols-rounded">open_in_new</span>
+          فتح صفحة Tools
+        </a>
+      </div>
+    </section>
+
+    <section id="developers" style="display:flex; flex-direction:column; gap:20px;">
+      <div>
+        <span class="section-tag"><span class="material-symbols-rounded">engineering</span>قسم المطورين</span>
+        <h2 class="section-heading" style="margin-top:8px;">فريق العمل والتطوير</h2>
+      </div>
+
+      <div class="devs-grid">
+        <div class="dev-card-3d hold-target">
+          <div class="dev-avatar">
+            <img id="dev-img-owner" src="https://i.ibb.co/0pG6tYzb/1795313824058.jpg" alt="اونر البوتات">
+            <span class="verified-badge badge-gold">
+              <span class="material-symbols-rounded">verified</span>
+            </span>
+          </div>
+          <div class="dev-name-row">
+            <span id="dev-name-owner">اونر البوتات</span>
+            <span class="material-symbols-rounded badge-gold">verified</span>
+          </div>
+          <span class="dev-role">Owner • مالك البوتات</span>
+          <p class="dev-bio">الإشراف العام على البوتات وإدارة الأنظمة الأساسية للفريق.</p>
+          <a id="dev-dm-owner" href="#" target="_blank" rel="noopener" class="dm-link">
+            <span class="material-symbols-rounded">chat</span>
+            مراسلة DM
+          </a>
+        </div>
+
+        <div class="dev-card-3d hold-target">
+          <div class="dev-avatar">
+            <img id="dev-img-designer" src="https://i.ibb.co/0pG6tYzb/1795313824058.jpg" alt="مصمم الموقع والمشرف">
+            <span class="verified-badge badge-blue">
+              <span class="material-symbols-rounded">verified</span>
+            </span>
+          </div>
+          <div class="dev-name-row">
+            <span id="dev-name-designer">مصمم الموقع والمشرف</span>
+            <span class="material-symbols-rounded badge-blue">verified</span>
+          </div>
+          <span class="dev-role">Web Designer & Moderator</span>
+          <p class="dev-bio">تصميم واجهات الموقع وتنسيق الصفحات والإشراف والمتابعة.</p>
+          <a id="dev-dm-designer" href="#" target="_blank" rel="noopener" class="dm-link">
+            <span class="material-symbols-rounded">chat</span>
+            مراسلة DM
+          </a>
+        </div>
+
+        <div class="dev-card-3d hold-target">
+          <div class="dev-avatar">
+            <img id="dev-img-queen" src="https://i.ibb.co/0pG6tYzb/1795313824058.jpg" alt="Queen">
+            <span class="verified-badge badge-purple">
+              <span class="material-symbols-rounded">verified</span>
+            </span>
+          </div>
+          <div class="dev-name-row">
+            <span id="dev-name-queen">Queen</span>
+            <span class="material-symbols-rounded badge-purple">verified</span>
+          </div>
+          <span class="dev-role">Bot Developer • مبرمجة</span>
+          <p class="dev-bio">برمجة أوامر البوت وتطوير الخصائص البرمجية وتحسين الأداء.</p>
+          <a id="dev-dm-queen" href="#" target="_blank" rel="noopener" class="dm-link">
+            <span class="material-symbols-rounded">chat</span>
+            مراسلة DM
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer-3d hold-target">
+      <div class="footer-grid">
+        <div>
+          <div class="brand-lockup">
+            <img src="https://i.ibb.co/0pG6tYzb/1795313824058.jpg" alt="شعار FR friends">
+            <span>FR | friends</span>
+          </div>
+          <p style="margin-top:12px; font-size:0.92rem; line-height:1.8; color:rgba(255,255,255,0.92);">
+            منصة فريق FR | friends لتطوير بوتات ديسكورد وإدارة السيرفرات.
+          </p>
+        </div>
+
+        <div>
+          <strong style="font-size:1.05rem;">روابط المنصة</strong>
+          <div class="footer-links">
+            <a href="#about"><span class="material-symbols-rounded">info</span>من نحن</a>
+            <a href="tools.html"><span class="material-symbols-rounded">construction</span>Tools</a>
+            <a href="#developers"><span class="material-symbols-rounded">group</span>المطورين</a>
+            <a href="javascript:void(0)" onclick="goToDashboardPage()"><span class="material-symbols-rounded">dashboard</span>لوحة التحكم</a>
+          </div>
+        </div>
+
+        <div>
+          <strong style="font-size:1.05rem;">روابط مخصصة</strong>
+          <div class="footer-links">
+            <a id="customLink1" href="#" target="_blank" rel="noopener" style="display:none;"><span class="material-symbols-rounded">link</span><span>رابط 1</span></a>
+            <a id="customLink2" href="#" target="_blank" rel="noopener" style="display:none;"><span class="material-symbols-rounded">link</span><span>رابط 2</span></a>
+            <a id="customLink3" href="#" target="_blank" rel="noopener" style="display:none;"><span class="material-symbols-rounded">link</span><span>رابط 3</span></a>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 FR | friends</span>
+        <span>النظام نشط</span>
+      </div>
+    </footer>
+
+  </main>
+
+  <script>
+    /* ضع هنا رابط تسجيل الدخول عبر ديسكورد وأي روابط إضافية */
+    var SITE_CONFIG = {
+      DISCORD_OAUTH_URL: "",
+      DASHBOARD_PAGE: "dashbord.html",
+      TOOLS_PAGE: "tools.html",
+      LINK_1_TEXT: "",
+      LINK_1_URL: "",
+      LINK_2_TEXT: "",
+      LINK_2_URL: "",
+      LINK_3_TEXT: "",
+      LINK_3_URL: ""
+    };
+
+    var SESSION_KEY = "fr_friends_oauth_session_v5";
+    var FALLBACK_IMG = "https://i.ibb.co/0pG6tYzb/1795313824058.jpg";
+
+    var DEVS_DATA = [
+      { key: "owner", uid: atob("MTA2MzAwMzAzODMzMzI3MjExNA=="), keepName: false },
+      { key: "designer", uid: atob("MTU1NzM3NTk4NjA5NjU0MTcwNw=="), keepName: false },
+      { key: "queen", uid: atob("MTIwNTE3NDU3ODY0MTUwMjIwOA=="), keepName: true }
+    ];
+
+    var headerDock = document.getElementById("headerDock");
+    window.addEventListener("scroll", function () {
+      if (window.scrollY > 36) {
+        headerDock.classList.add("scrolled");
+      } else {
+        headerDock.classList.remove("scrolled");
+      }
+    }, { passive: true });
+
+    var glassLens = document.getElementById("iosGlassLens");
+    var holdTimer = null;
+    var activeHeldEl = null;
+
+    function showGlassLens(x, y, target) {
+      glassLens.style.left = x + "px";
+      glassLens.style.top = y + "px";
+      glassLens.classList.add("active");
+      if (target) {
+        activeHeldEl = target;
+        target.classList.add("is-held");
+      }
+    }
+
+    function hideGlassLens() {
+      clearTimeout(holdTimer);
+      glassLens.classList.remove("active");
+      if (activeHeldEl) {
+        activeHeldEl.classList.remove("is-held");
+        activeHeldEl = null;
+      }
+    }
+
+    document.addEventListener("pointerdown", function (e) {
+      if (e.target.closest("a, button, input, select")) return;
+      var card = e.target.closest(".hold-target");
+      var startX = e.clientX;
+      var startY = e.clientY;
+      holdTimer = setTimeout(function () {
+        showGlassLens(startX, startY, card);
+      }, 220);
+    }, { passive: true });
+
+    document.addEventListener("pointermove", function (e) {
+      if (glassLens.classList.contains("active")) {
+        glassLens.style.left = e.clientX + "px";
+        glassLens.style.top = e.clientY + "px";
+      }
+    }, { passive: true });
+
+    document.addEventListener("pointerup", hideGlassLens);
+    document.addEventListener("pointercancel", hideGlassLens);
+
+    function loadDevViaJsonp(dev) {
+      var cbName = "fr_cb_" + dev.key + "_" + Math.floor(Math.random() * 100000);
+      window[cbName] = function (res) {
+        try {
+          var u = (res && res.data) ? res.data : res;
+          if (u) {
+            var imgEl = document.getElementById("dev-img-" + dev.key);
+            var nameEl = document.getElementById("dev-name-" + dev.key);
+            var avatarUrl = (u.avatar && u.avatar.link) ? u.avatar.link : (u.avatarURL || "");
+            if (!avatarUrl && u.avatar && typeof u.avatar === "string") {
+              var ext = u.avatar.indexOf("a_") === 0 ? "gif" : "png";
+              avatarUrl = "https://cdn.discordapp.com/avatars/" + dev.uid + "/" + u.avatar + "." + ext + "?size=256";
+            }
+            if (imgEl && avatarUrl) {
+              imgEl.src = avatarUrl;
+            }
+            if (nameEl && !dev.keepName && (u.global_name || u.username)) {
+              nameEl.textContent = u.global_name || u.username;
+            }
+          }
+        } catch (err) {}
+        delete window[cbName];
+      };
+
+      var script = document.createElement("script");
+      script.src = "https://japi.rest/discord/v1/user/" + dev.uid + "?callback=" + cbName;
+      script.async = true;
+      script.onerror = function () {
+        delete window[cbName];
+      };
+      document.body.appendChild(script);
+    }
+
+    function syncAllDevsNoCors() {
+      for (var i = 0; i < DEVS_DATA.length; i++) {
+        var dev = DEVS_DATA[i];
+        var dm = document.getElementById("dev-dm-" + dev.key);
+        if (dm) dm.href = "https://discord.com/users/" + dev.uid;
+        loadDevViaJsonp(dev);
+      }
+    }
+
+    function applyCustomLinks() {
+      var items = [
+        { text: SITE_CONFIG.LINK_1_TEXT, url: SITE_CONFIG.LINK_1_URL, id: "customLink1" },
+        { text: SITE_CONFIG.LINK_2_TEXT, url: SITE_CONFIG.LINK_2_URL, id: "customLink2" },
+        { text: SITE_CONFIG.LINK_3_TEXT, url: SITE_CONFIG.LINK_3_URL, id: "customLink3" }
+      ];
+      for (var i = 0; i < items.length; i++) {
+        var el = document.getElementById(items[i].id);
+        if (el && items[i].url && items[i].url.trim() !== "") {
+          el.href = items[i].url.trim();
+          el.querySelector("span:last-child").textContent = items[i].text || "رابط";
+          el.style.display = "inline-flex";
+        }
+      }
+    }
+
+    function startDiscordOAuth() {
+      if (SITE_CONFIG.DISCORD_OAUTH_URL && SITE_CONFIG.DISCORD_OAUTH_URL.trim() !== "") {
+        window.location.href = SITE_CONFIG.DISCORD_OAUTH_URL.trim();
+      } else {
+        alert("ضع رابط تسجيل الدخول عبر ديسكورد في DISCORD_OAUTH_URL أسفل الكود.");
+      }
+    }
+
+    function handleOAuthReturn() {
+      var hash = window.location.hash;
+      if (!hash || hash.indexOf("access_token=") === -1) return Promise.resolve();
+      var params = new URLSearchParams(hash.substring(1));
+      var token = params.get("access_token");
+      if (!token) return Promise.resolve();
+
+      return fetch("https://discord.com/api/users/@me", {
+        headers: { Authorization: "Bearer " + token }
+      })
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (me) {
+          if (!me) return;
+          var ext = me.avatar && me.avatar.indexOf("a_") === 0 ? "gif" : "png";
+          var avatar = me.avatar
+            ? "https://cdn.discordapp.com/avatars/" + me.id + "/" + me.avatar + "." + ext + "?size=128"
+            : FALLBACK_IMG;
+          localStorage.setItem(SESSION_KEY, JSON.stringify({
+            name: me.global_name || me.username,
+            avatar: avatar
+          }));
+          history.replaceState(null, "", window.location.pathname + window.location.search);
+        })
+        .catch(function () {});
+    }
+
+    function getSession() {
+      try {
+        var raw = localStorage.getItem(SESSION_KEY);
+        return raw ? JSON.parse(raw) : null;
+      } catch (e) {
+        return null;
+      }
+    }
+
+    function refreshAuthUI() {
+      var user = getSession();
+      var chip = document.getElementById("userChip");
+      var chipName = document.getElementById("userChipName");
+      var chipAvatar = document.getElementById("userChipAvatar");
+      var loginBtn = document.getElementById("headerLoginBtn");
+
+      if (user) {
+        chip.classList.add("show");
+        chipName.textContent = user.name;
+        chipAvatar.src = user.avatar || FALLBACK_IMG;
+        loginBtn.style.display = "none";
+      } else {
+        chip.classList.remove("show");
+        loginBtn.style.display = "inline-flex";
+      }
+    }
+
+    function goToDashboardPage() {
+      if (!getSession()) {
+        startDiscordOAuth();
+        return;
+      }
+      window.location.href = SITE_CONFIG.DASHBOARD_PAGE;
+    }
+
+    var heroBanner = document.getElementById("heroBanner");
+    var discordCube = document.getElementById("discordCube");
+
+    function updateTilt(clientX, clientY) {
+      var rect = heroBanner.getBoundingClientRect();
+      var x = clientX - rect.left;
+      var y = clientY - rect.top;
+      heroBanner.style.setProperty("--mx", x + "px");
+      heroBanner.style.setProperty("--my", y + "px");
+      var rx = ((y - rect.height / 2) / (rect.height / 2)) * -7;
+      var ry = ((x - rect.width / 2) / (rect.width / 2)) * 7;
+      heroBanner.style.transform = "rotateX(" + rx.toFixed(2) + "deg) rotateY(" + ry.toFixed(2) + "deg)";
+    }
+
+    function resetTilt() {
+      heroBanner.classList.remove("is-touching");
+      heroBanner.style.transform = "rotateX(0deg) rotateY(0deg)";
+    }
+
+    function triggerRipple(clientX, clientY) {
+      var rect = heroBanner.getBoundingClientRect();
+      var size = Math.max(rect.width, rect.height) * 0.28;
+      var ripple = document.createElement("span");
+      ripple.className = "ripple";
+      ripple.style.width = ripple.style.height = size + "px";
+      ripple.style.left = (clientX - rect.left - size / 2) + "px";
+      ripple.style.top = (clientY - rect.top - size / 2) + "px";
+      heroBanner.appendChild(ripple);
+      discordCube.classList.add("pop");
+      setTimeout(function () { discordCube.classList.remove("pop"); }, 300);
+      setTimeout(function () { ripple.remove(); }, 650);
+    }
+
+    heroBanner.addEventListener("mousemove", function (e) { updateTilt(e.clientX, e.clientY); });
+    heroBanner.addEventListener("mouseleave", resetTilt);
+    heroBanner.addEventListener("click", function (e) {
+      if (!e.target.closest("a, button")) triggerRipple(e.clientX, e.clientY);
+    });
+    heroBanner.addEventListener("touchstart", function (e) {
+      if (e.target.closest("a, button")) return;
+      heroBanner.classList.add("is-touching");
+      var t = e.touches[0];
+      updateTilt(t.clientX, t.clientY);
+      triggerRipple(t.clientX, t.clientY);
+    }, { passive: true });
+    heroBanner.addEventListener("touchmove", function (e) {
+      if (e.target.closest("a, button")) return;
+      var t = e.touches[0];
+      updateTilt(t.clientX, t.clientY);
+    }, { passive: true });
+    heroBanner.addEventListener("touchend", resetTilt);
+
+    applyCustomLinks();
+    handleOAuthReturn().then(refreshAuthUI);
+    syncAllDevsNoCors();
+  </script>
+</body>
+</html>

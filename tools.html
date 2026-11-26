@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tools (BETA) • FR | friends</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,600,1,0" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: #090b1a;
+    color: #f8fafc;
+    font-family: 'Cairo', sans-serif;
+    min-height: 100vh;
+    padding: 24px 16px;
+  }
+  .material-symbols-rounded { font-size: 20px; vertical-align: middle; }
+  .wrap { max-width: 1020px; margin: 0 auto; display: flex; flex-direction: column; gap: 22px; }
+  .top-bar {
+    background: rgba(16, 20, 44, 0.85);
+    backdrop-filter: blur(14px);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 999px;
+    padding: 12px 22px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .beta-tag {
+    background: rgba(250, 204, 21, 0.16);
+    color: #fde047;
+    border: 1px solid rgba(250, 204, 21, 0.38);
+    padding: 2px 10px;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    font-weight: 900;
+  }
+  .btn {
+    font-family: 'Cairo', sans-serif;
+    font-weight: 800;
+    font-size: 0.88rem;
+    padding: 8px 16px;
+    border-radius: 999px;
+    border: none;
+    cursor: pointer;
+    text-decoration: none;
+    color: #fff;
+    background: linear-gradient(135deg, #5d298c, #3ec3c1);
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+  .tool-card {
+    background: #10142c;
+    border: 1.5px solid rgba(148, 163, 184, 0.18);
+    border-radius: 24px;
+    padding: 24px;
+    box-shadow: 0 9px 0 #050712;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .full-span { grid-column: 1 / -1; }
+  .perm-item { display: flex; align-items: center; justify-content: space-between; font-size: 0.92rem; }
+  input[type="text"], input[type="number"], select, textarea {
+    font-family: 'Cairo', sans-serif;
+    background: #090b1a;
+    color: #fff;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 12px;
+    padding: 10px 12px;
+    width: 100%;
+  }
+  .ledger-form {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1fr auto;
+    gap: 10px;
+  }
+  .summary-strip {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-top: 4px;
+  }
+  .sum-box {
+    background: #151a38;
+    border-radius: 14px;
+    padding: 12px 14px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+  }
+  .sum-box span { display: block; font-size: 0.82rem; color: #94a3b8; }
+  .sum-box strong { font-size: 1.2rem; font-weight: 900; }
+  .ledger-list { display: flex; flex-direction: column; gap: 8px; margin-top: 4px; }
+  .ledger-row {
+    background: #151a38;
+    border-radius: 12px;
+    padding: 10px 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    font-size: 0.9rem;
+  }
+  .code-out {
+    background: #070812;
+    padding: 12px;
+    border-radius: 12px;
+    font-family: monospace;
+    color: #38bdf8;
+    font-size: 0.9rem;
+    word-break: break-all;
+  }
+  @media (max-width: 720px) {
+    .grid, .summary-strip { grid-template-columns: 1fr; }
+    .ledger-form { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="top-bar">
+      <div style="display:flex; align-items:center; gap:8px;">
+        <strong style="font-size:1.1rem;">أدوات FR | friends</strong>
+        <span class="beta-tag">BETA</span>
+      </div>
+      <div style="display:flex; gap:8px;">
+        <a href="dashbord.html" class="btn"><span class="material-symbols-rounded">dashboard</span>لوحة التحكم</a>
+        <a href="index.html" class="btn"><span class="material-symbols-rounded">home</span>الرئيسية</a>
+      </div>
+    </div>
+
+    <div class="grid">
+      <!-- أداة كشف الحسابات (BETA) -->
+      <div class="tool-card full-span">
+        <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px;">
+          <h2><span class="material-symbols-rounded">account_balance_wallet</span> كشف حسابات الفريق</h2>
+          <span class="beta-tag">BETA</span>
+        </div>
+        <div class="ledger-form">
+          <input type="text" id="txNote" placeholder="بيان العملية (مثلاً: استضافة / دعم)">
+          <input type="number" id="txAmount" placeholder="المبلغ">
+          <select id="txType">
+            <option value="income">إيراد (+)</option>
+            <option value="expense">مصروف (-)</option>
+          </select>
+          <button type="button" class="btn" onclick="addTx()">إضافة</button>
+        </div>
+
+        <div class="summary-strip">
+          <div class="sum-box"><span>الإيرادات</span><strong id="sumIncome" style="color:#34d399;">0</strong></div>
+          <div class="sum-box"><span>المصروفات</span><strong id="sumExpense" style="color:#f87171;">0</strong></div>
+          <div class="sum-box"><span>الرصيد الحالي</span><strong id="sumBalance" style="color:#38bdf8;">0</strong></div>
+        </div>
+
+        <div class="ledger-list" id="ledgerList"></div>
+      </div>
+
+      <!-- أداة حاسبة صلاحيات ديسكورد -->
+      <div class="tool-card">
+        <h2><span class="material-symbols-rounded">admin_panel_settings</span> حاسبة صلاحيات البوت</h2>
+        <label class="perm-item"><span>Administrator</span><input type="checkbox" value="8" onchange="calcPerms()"></label>
+        <label class="perm-item"><span>Manage Server</span><input type="checkbox" value="32" onchange="calcPerms()"></label>
+        <label class="perm-item"><span>Manage Roles</span><input type="checkbox" value="268435456" onchange="calcPerms()"></label>
+        <label class="perm-item"><span>Manage Channels</span><input type="checkbox" value="16" onchange="calcPerms()"></label>
+        <label class="perm-item"><span>Send Messages</span><input type="checkbox" value="2048" checked onchange="calcPerms()"></label>
+        <div class="code-out" id="permResult">Permissions: 2048</div>
+      </div>
+
+      <!-- أداة مولّد Embed JSON -->
+      <div class="tool-card">
+        <h2><span class="material-symbols-rounded">data_object</span> مولّد Embed JSON</h2>
+        <input type="text" id="embTitle" placeholder="عنوان الرسالة" oninput="buildEmbed()">
+        <textarea id="embDesc" rows="3" placeholder="نص الرسالة" oninput="buildEmbed()"></textarea>
+        <div class="code-out" id="embOut">{"title":"","description":"","color":5793266}</div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    var LEDGER_KEY = "fr_friends_ledger_beta_v1";
+    var items = [];
+
+    try {
+      var raw = localStorage.getItem(LEDGER_KEY);
+      if (raw) items = JSON.parse(raw);
+    } catch (e) {}
+
+    function renderLedger() {
+      var list = document.getElementById("ledgerList");
+      var inc = 0, exp = 0;
+      list.innerHTML = "";
+
+      for (var i = 0; i < items.length; i++) {
+        var it = items[i];
+        if (it.type === "income") inc += it.amount;
+        else exp += it.amount;
+
+        var row = document.createElement("div");
+        row.className = "ledger-row";
+        row.innerHTML =
+          "<span>" + it.note + "</span>" +
+          "<strong style='color:" + (it.type === "income" ? "#34d399" : "#f87171") + "'>" +
+          (it.type === "income" ? "+" : "-") + it.amount +
+          "</strong>";
+        list.appendChild(row);
+      }
+
+      document.getElementById("sumIncome").textContent = inc;
+      document.getElementById("sumExpense").textContent = exp;
+      document.getElementById("sumBalance").textContent = inc - exp;
+    }
+
+    function addTx() {
+      var note = document.getElementById("txNote").value.trim() || "عملية";
+      var amt = parseFloat(document.getElementById("txAmount").value);
+      var type = document.getElementById("txType").value;
+      if (isNaN(amt) || amt <= 0) return;
+      items.unshift({ note: note, amount: amt, type: type });
+      localStorage.setItem(LEDGER_KEY, JSON.stringify(items));
+      document.getElementById("txNote").value = "";
+      document.getElementById("txAmount").value = "";
+      renderLedger();
+    }
+
+    function calcPerms() {
+      var boxes = document.querySelectorAll("input[type='checkbox']");
+      var total = 0;
+      for (var i = 0; i < boxes.length; i++) {
+        if (boxes[i].checked) total += Number(boxes[i].value);
+      }
+      document.getElementById("permResult").textContent = "Permissions: " + total;
+    }
+
+    function buildEmbed() {
+      var obj = {
+        title: document.getElementById("embTitle").value,
+        description: document.getElementById("embDesc").value,
+        color: 5793266
+      };
+      document.getElementById("embOut").textContent = JSON.stringify(obj);
+    }
+
+    renderLedger();
+  </script>
+</body>
+</html>
