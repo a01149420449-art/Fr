@@ -240,9 +240,7 @@
     user-select: none;
   }
 
-  .hold-target.is-held {
-    transform: scale(0.975);
-  }
+  .hold-target.is-held { transform: scale(0.975); }
 
   .page-wrap {
     width: 100%;
@@ -425,10 +423,10 @@
   .beta-pill {
     display: inline-flex;
     align-items: center;
-    gap: 5px;
-    padding: 3px 10px;
+    gap: 4px;
+    padding: 2px 9px;
     border-radius: 999px;
-    font-size: 0.75rem;
+    font-size: 0.74rem;
     font-weight: 900;
     background: rgba(250, 204, 21, 0.16);
     color: #fde047;
@@ -811,9 +809,9 @@
             <span class="section-tag"><span class="material-symbols-rounded">build_circle</span>Tools</span>
             <span class="beta-pill"><span class="material-symbols-rounded" style="font-size:15px;">science</span>BETA</span>
           </div>
-          <h2 class="section-heading">كشف حسابات وأدوات المطورين</h2>
+          <h2 class="section-heading">أدوات ديسكورد وكشف الحسابات</h2>
           <p class="section-desc">
-            أداة كشف حسابات ومصاريف/إيرادات الفريق مع أدوات مساعدة مفيدة في نسخة تجريبية Beta.
+            فحص حسابات ديسكورد، استخراج تاريخ الإنشاء والشارات، حاسبة الصلاحيات، مولد Embed JSON، وكشف حسابات الفريق.
           </p>
         </div>
         <a href="tools.html" class="tools-open-btn">
@@ -930,9 +928,8 @@
   </main>
 
   <script>
-    /* ضع هنا رابط تسجيل الدخول عبر ديسكورد وأي روابط إضافية */
     var SITE_CONFIG = {
-      DISCORD_OAUTH_URL: "https://discord.com/oauth2/authorize?client_id=1575653559532388513&response_type=code&redirect_uri=https%3A%2F%2Fa01149420449-art.github.io%2FFr%2Findex.html&scope=guilds+identify",
+      DISCORD_OAUTH_URL: "https://discord.com/oauth2/authorize?client_id=1575653559532388513&response_type=token&redirect_uri=https%3A%2F%2Fa01149420449-art.github.io%2FFr%2Findex.html&scope=guilds+identify",
       DASHBOARD_PAGE: "dashbord.html",
       TOOLS_PAGE: "tools.html",
       LINK_1_TEXT: "",
@@ -943,7 +940,7 @@
       LINK_3_URL: ""
     };
 
-    var SESSION_KEY = "fr_friends_oauth_session_v5";
+    var SESSION_KEY = "fr_friends_oauth_session_v6";
     var FALLBACK_IMG = "https://i.ibb.co/0pG6tYzb/1795313824058.jpg";
 
     var DEVS_DATA = [
@@ -1063,11 +1060,7 @@
     }
 
     function startDiscordOAuth() {
-      if (SITE_CONFIG.DISCORD_OAUTH_URL && SITE_CONFIG.DISCORD_OAUTH_URL.trim() !== "") {
-        window.location.href = SITE_CONFIG.DISCORD_OAUTH_URL.trim();
-      } else {
-        alert("ضع رابط تسجيل الدخول عبر ديسكورد في DISCORD_OAUTH_URL أسفل الكود.");
-      }
+      window.location.href = SITE_CONFIG.DISCORD_OAUTH_URL;
     }
 
     function handleOAuthReturn() {
@@ -1077,19 +1070,28 @@
       var token = params.get("access_token");
       if (!token) return Promise.resolve();
 
-      return fetch("https://discord.com/api/users/@me", {
-        headers: { Authorization: "Bearer " + token }
-      })
-        .then(function (r) { return r.ok ? r.json() : null; })
-        .then(function (me) {
+      return Promise.all([
+        fetch("https://discord.com/api/users/@me", {
+          headers: { Authorization: "Bearer " + token }
+        }).then(function (r) { return r.ok ? r.json() : null; }),
+        fetch("https://discord.com/api/users/@me/guilds", {
+          headers: { Authorization: "Bearer " + token }
+        }).then(function (r) { return r.ok ? r.json() : []; })
+      ])
+        .then(function (results) {
+          var me = results[0];
+          var guilds = results[1] || [];
           if (!me) return;
           var ext = me.avatar && me.avatar.indexOf("a_") === 0 ? "gif" : "png";
           var avatar = me.avatar
             ? "https://cdn.discordapp.com/avatars/" + me.id + "/" + me.avatar + "." + ext + "?size=128"
             : FALLBACK_IMG;
           localStorage.setItem(SESSION_KEY, JSON.stringify({
+            id: me.id,
             name: me.global_name || me.username,
-            avatar: avatar
+            avatar: avatar,
+            token: token,
+            guilds: guilds
           }));
           history.replaceState(null, "", window.location.pathname + window.location.search);
         })
@@ -1184,7 +1186,12 @@
     heroBanner.addEventListener("touchend", resetTilt);
 
     applyCustomLinks();
-    handleOAuthReturn().then(refreshAuthUI);
+    handleOAuthReturn().then(function () {
+      refreshAuthUI();
+      if (getSession() && window.location.search.indexOf("goto=dash") !== -1) {
+        window.location.href = SITE_CONFIG.DASHBOARD_PAGE;
+      }
+    });
     syncAllDevsNoCors();
   </script>
 </body>

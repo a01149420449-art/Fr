@@ -7,19 +7,26 @@
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800;900&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,600,1,0" rel="stylesheet">
 <style>
+  :root {
+    --bg-page: #090b1a;
+    --bg-card: #10142c;
+    --bg-card-alt: #151a38;
+    --border-soft: rgba(148, 163, 184, 0.18);
+    --grad-brand: linear-gradient(135deg, #5d298c 0%, #4b479e 46%, #3a8bb3 78%, #3ec3c1 100%);
+  }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body {
-    background: #090b1a;
+    background: var(--bg-page);
     color: #f8fafc;
     font-family: 'Cairo', sans-serif;
     min-height: 100vh;
-    padding: 24px 16px;
+    padding: 20px 16px 40px;
   }
   .material-symbols-rounded { font-size: 20px; vertical-align: middle; }
-  .wrap { max-width: 980px; margin: 0 auto; display: flex; flex-direction: column; gap: 22px; }
+  .wrap { max-width: 1100px; margin: 0 auto; display: flex; flex-direction: column; gap: 22px; }
   .top-bar {
     background: rgba(16, 20, 44, 0.85);
-    backdrop-filter: blur(14px);
+    backdrop-filter: blur(16px);
     border: 1px solid rgba(255, 255, 255, 0.14);
     border-radius: 999px;
     padding: 12px 22px;
@@ -29,10 +36,23 @@
     justify-content: space-between;
     gap: 12px;
   }
+  .user-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(52, 211, 153, 0.14);
+    border: 1px solid rgba(52, 211, 153, 0.35);
+    padding: 4px 12px 4px 5px;
+    border-radius: 999px;
+    font-size: 0.85rem;
+    font-weight: 800;
+    color: #a7f3d0;
+  }
+  .user-pill img { width: 26px; height: 26px; border-radius: 50%; object-fit: cover; }
   .btn {
     font-family: 'Cairo', sans-serif;
     font-weight: 800;
-    font-size: 0.88rem;
+    font-size: 0.86rem;
     padding: 8px 16px;
     border-radius: 999px;
     border: none;
@@ -44,19 +64,98 @@
     align-items: center;
     gap: 6px;
   }
-  .panel {
-    background: #10142c;
-    border: 1.5px solid rgba(148, 163, 184, 0.18);
+  .btn-grad { background: var(--grad-brand); }
+  .section-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .servers-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+  }
+  .srv-card {
+    background: var(--bg-card);
+    border: 1.5px solid var(--border-soft);
+    border-radius: 24px;
+    padding: 20px;
+    box-shadow: 0 9px 0 #050712;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .srv-top {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .srv-icon {
+    width: 54px;
+    height: 54px;
+    border-radius: 18px;
+    background: #1e293b;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 900;
+    font-size: 1.15rem;
+    overflow: hidden;
+    flex-shrink: 0;
+    border: 1.5px solid rgba(255, 255, 255, 0.16);
+  }
+  .srv-icon img { width: 100%; height: 100%; object-fit: cover; }
+  .srv-name { font-size: 1.05rem; font-weight: 900; color: #fff; line-height: 1.3; }
+  .status-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 0.78rem;
+    font-weight: 800;
+    padding: 3px 10px;
+    border-radius: 999px;
+    width: fit-content;
+  }
+  .tag-linked { background: rgba(52, 211, 153, 0.16); color: #34d399; border: 1px solid rgba(52, 211, 153, 0.35); }
+  .tag-unlinked { background: rgba(251, 191, 36, 0.15); color: #fbbf24; border: 1px solid rgba(251, 191, 36, 0.35); }
+  .srv-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: auto; }
+  .srv-btn {
+    flex: 1;
+    text-align: center;
+    justify-content: center;
+    font-family: 'Cairo', sans-serif;
+    font-size: 0.86rem;
+    font-weight: 800;
+    padding: 9px 14px;
+    border-radius: 12px;
+    border: none;
+    cursor: pointer;
+    text-decoration: none;
+    color: #fff;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .btn-invite { background: var(--grad-brand); box-shadow: 0 4px 0 #2b1d5e; }
+  .btn-manage { background: #1e293b; border: 1px solid rgba(255, 255, 255, 0.18); }
+  .btn-verify { background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.16); flex: 0 0 auto; padding: 9px 11px; }
+
+  .manage-drawer {
+    display: none;
+    background: var(--bg-card);
+    border: 1.5px solid rgba(56, 189, 248, 0.35);
     border-radius: 26px;
-    padding: 28px;
+    padding: 24px;
     box-shadow: 0 10px 0 #050712;
   }
-  .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-top: 20px; }
-  .box {
-    background: #151a38;
-    border: 1px solid rgba(148, 163, 184, 0.16);
-    border-radius: 18px;
-    padding: 18px;
+  .manage-drawer.open { display: block; }
+  .cfg-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin-top: 16px; }
+  .cfg-box {
+    background: var(--bg-card-alt);
+    border-radius: 16px;
+    padding: 16px;
     display: flex;
     flex-direction: column;
     gap: 10px;
@@ -69,76 +168,221 @@
     border-radius: 10px;
     padding: 9px 12px;
   }
-  .row { display: flex; align-items: center; justify-content: space-between; font-weight: 700; }
-  @media (max-width: 640px) { .grid { grid-template-columns: 1fr; } }
+  .row { display: flex; align-items: center; justify-content: space-between; font-weight: 700; font-size: 0.92rem; }
+  @media (max-width: 900px) { .servers-grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 620px) { .servers-grid, .cfg-grid { grid-template-columns: 1fr; } }
 </style>
 </head>
 <body>
   <div class="wrap">
     <div class="top-bar">
-      <strong style="font-size:1.1rem;">لوحة تحكم FR | friends</strong>
+      <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+        <strong style="font-size:1.1rem;">لوحة تحكم FR | friends</strong>
+        <span class="user-pill">
+          <img id="uAvatar" src="https://i.ibb.co/0pG6tYzb/1795313824058.jpg" alt="">
+          <span id="uName">-</span>
+        </span>
+      </div>
       <div style="display:flex; gap:8px; flex-wrap:wrap;">
-        <a href="index.html" class="btn"><span class="material-symbols-rounded">home</span>الرئيسية</a>
+        <button type="button" class="btn btn-grad" onclick="refreshGuildsFromDiscord()">
+          <span class="material-symbols-rounded">sync</span>مزامنة السيرفرات
+        </button>
         <a href="tools.html" class="btn"><span class="material-symbols-rounded">construction</span>Tools</a>
+        <a href="index.html" class="btn"><span class="material-symbols-rounded">home</span>الرئيسية</a>
         <button type="button" class="btn" onclick="logoutDash()"><span class="material-symbols-rounded">logout</span>خروج</button>
       </div>
     </div>
 
-    <div class="panel">
-      <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px;">
-        <h2>إعدادات البوت المباشرة</h2>
-        <span id="loggedUserBadge" style="color:#34d399; font-weight:800; font-size:0.9rem;"></span>
+    <div class="section-head">
+      <div>
+        <h1 style="font-size:1.55rem; font-weight:900;">سيرفراتي في ديسكورد</h1>
+        <p style="color:#94a3b8; font-size:0.9rem; font-weight:700;">
+          تظهر هنا السيرفرات التي تملك فيها صلاحية الإدارة. إذا لم يكن البوت مربوطاً سيظهر لك زر ربط مباشر للسيرفر.
+        </p>
       </div>
-      <div class="grid">
-        <div class="box">
+    </div>
+
+    <div class="manage-drawer" id="manageDrawer">
+      <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px;">
+        <h2 id="drawerTitle" style="font-size:1.25rem;">إعدادات السيرفر</h2>
+        <button type="button" class="btn" onclick="closeDrawer()">إغلاق ✕</button>
+      </div>
+      <div class="cfg-grid">
+        <div class="cfg-box">
           <label>بادئة الأوامر (Prefix)</label>
-          <input type="text" id="pInp" value="!" maxlength="5" onchange="saveCfg()">
+          <input type="text" id="pInp" value="!" maxlength="5" onchange="saveGuildCfg()">
         </div>
-        <div class="box">
+        <div class="cfg-box">
           <label>حالة البوت</label>
-          <select id="mSel" onchange="saveCfg()">
+          <select id="mSel" onchange="saveGuildCfg()">
             <option value="online">متصل (Online)</option>
             <option value="idle">خامل (Idle)</option>
             <option value="dnd">عدم الإزعاج (DND)</option>
           </select>
         </div>
-        <div class="box">
-          <div class="row"><span>نظام الحماية التلقائي</span><input type="checkbox" id="gTog" checked onchange="saveCfg()"></div>
-          <div class="row"><span>رسائل الترحيب</span><input type="checkbox" id="wTog" checked onchange="saveCfg()"></div>
+        <div class="cfg-box">
+          <div class="row"><span>نظام الحماية التلقائي</span><input type="checkbox" id="gTog" checked onchange="saveGuildCfg()"></div>
+          <div class="row"><span>رسائل الترحيب</span><input type="checkbox" id="wTog" checked onchange="saveGuildCfg()"></div>
         </div>
-        <div class="box">
-          <div class="row"><span>نظام التذاكر</span><input type="checkbox" id="tTog" checked onchange="saveCfg()"></div>
-          <div class="row"><span>سجل المراقبة (Logs)</span><input type="checkbox" id="lTog" checked onchange="saveCfg()"></div>
+        <div class="cfg-box">
+          <div class="row"><span>نظام التذاكر</span><input type="checkbox" id="tTog" checked onchange="saveGuildCfg()"></div>
+          <div class="row"><span>سجل المراقبة (Logs)</span><input type="checkbox" id="lTog" checked onchange="saveGuildCfg()"></div>
         </div>
       </div>
-      <p id="statusLine" style="margin-top:14px; color:#34d399; font-weight:800;"></p>
+      <p id="statusLine" style="margin-top:12px; color:#34d399; font-weight:800;"></p>
     </div>
+
+    <div class="servers-grid" id="serversGrid"></div>
   </div>
 
   <script>
-    var SESSION_KEY = "fr_friends_oauth_session_v5";
-    var DASH_KEY = "fr_friends_dash_settings";
+    var SESSION_KEY = "fr_friends_oauth_session_v6";
+    var LINKED_KEY = "fr_friends_linked_guilds_v1";
+    var CFG_PREFIX = "fr_friends_guild_cfg_";
+    var BOT_INVITE_BASE = "https://discord.com/oauth2/authorize?client_id=1571688551278583889&permissions=8&integration_type=0&scope=bot";
 
-    var rawSess = localStorage.getItem(SESSION_KEY);
-    if (!rawSess) {
+    var session = null;
+    try {
+      session = JSON.parse(localStorage.getItem(SESSION_KEY) || "null");
+    } catch (e) {}
+
+    if (!session || !session.token) {
       window.location.href = "index.html";
-    } else {
+    }
+
+    document.getElementById("uName").textContent = session.name || "مستخدم";
+    if (session.avatar) document.getElementById("uAvatar").src = session.avatar;
+
+    var activeGuildId = null;
+
+    function getLinkedMap() {
       try {
-        var u = JSON.parse(rawSess);
-        if (u && u.name) {
-          document.getElementById("loggedUserBadge").textContent = "المسؤول: " + u.name;
-        }
+        return JSON.parse(localStorage.getItem(LINKED_KEY) || "{}");
+      } catch (e) {
+        return {};
+      }
+    }
+
+    function setGuildLinked(guildId, state) {
+      var map = getLinkedMap();
+      map[guildId] = state;
+      localStorage.setItem(LINKED_KEY, JSON.stringify(map));
+      renderGuilds();
+    }
+
+    function checkGuildWidgetStatus(guildId) {
+      return fetch("https://discord.com/api/guilds/" + guildId + "/widget.json")
+        .then(function (r) {
+          if (r.ok) {
+            setGuildLinked(guildId, true);
+          }
+        })
+        .catch(function () {});
+    }
+
+    function buildInviteUrlForGuild(guildId) {
+      return BOT_INVITE_BASE + "&guild_id=" + encodeURIComponent(guildId) + "&disable_guild_select=true";
+    }
+
+    function canManageGuild(g) {
+      if (g.owner) return true;
+      var perms = BigInt(g.permissions || "0");
+      var ADMIN = BigInt(0x8);
+      var MANAGE_GUILD = BigInt(0x20);
+      return (perms & ADMIN) === ADMIN || (perms & MANAGE_GUILD) === MANAGE_GUILD;
+    }
+
+    function renderGuilds() {
+      var grid = document.getElementById("serversGrid");
+      grid.innerHTML = "";
+      var allGuilds = session.guilds || [];
+      var manageable = allGuilds.filter(canManageGuild);
+      var linkedMap = getLinkedMap();
+
+      if (manageable.length === 0) {
+        grid.innerHTML = "<div class='srv-card' style='grid-column:1/-1; text-align:center;'>لا توجد سيرفرات تملك فيها صلاحية الإدارة حالياً.</div>";
+        return;
+      }
+
+      for (var i = 0; i < manageable.length; i++) {
+        var g = manageable[i];
+        var isLinked = Boolean(linkedMap[g.id]);
+        var iconUrl = g.icon
+          ? "https://cdn.discordapp.com/icons/" + g.id + "/" + g.icon + "." + (g.icon.indexOf("a_") === 0 ? "gif" : "png") + "?size=128"
+          : "";
+        var inviteLink = buildInviteUrlForGuild(g.id);
+
+        var card = document.createElement("div");
+        card.className = "srv-card";
+
+        var iconHtml = iconUrl
+          ? "<img src='" + iconUrl + "' alt=''>"
+          : "<span>" + (g.name ? g.name.charAt(0).toUpperCase() : "S") + "</span>";
+
+        var statusHtml = isLinked
+          ? "<span class='status-tag tag-linked'><span class='material-symbols-rounded' style='font-size:15px;'>check_circle</span>البوت مربوط</span>"
+          : "<span class='status-tag tag-unlinked'><span class='material-symbols-rounded' style='font-size:15px;'>link_off</span>غير مربوط بالبوت</span>";
+
+        var actionHtml = isLinked
+          ? "<button type='button' class='srv-btn btn-manage' onclick="openManageDrawer('" + g.id + "', '" + g.name.replace(/'/g, "") + "')"><span class='material-symbols-rounded'>tune</span>إدارة السيرفر</button>" +
+            "<a href='" + inviteLink + "' target='_blank' rel='noopener' class='srv-btn btn-verify' title='إعادة فتح رابط الربط'><span class='material-symbols-rounded'>open_in_new</span></a>"
+          : "<a href='" + inviteLink + "' target='_blank' rel='noopener' class='srv-btn btn-invite' onclick="setGuildLinked('" + g.id + "', true)"><span class='material-symbols-rounded'>add_link</span>ربط البوت بالسيرفر</a>" +
+            "<button type='button' class='srv-btn btn-verify' title='تأكيد الربط' onclick="setGuildLinked('" + g.id + "', true)"><span class='material-symbols-rounded'>check</span></button>";
+
+        card.innerHTML =
+          "<div class='srv-top'>" +
+            "<div class='srv-icon'>" + iconHtml + "</div>" +
+            "<div style='display:flex; flex-direction:column; gap:6px;'>" +
+              "<div class='srv-name'>" + g.name + "</div>" +
+              statusHtml +
+            "</div>" +
+          "</div>" +
+          "<div class='srv-actions'>" + actionHtml + "</div>";
+
+        grid.appendChild(card);
+        if (!isLinked) checkGuildWidgetStatus(g.id);
+      }
+    }
+
+    function refreshGuildsFromDiscord() {
+      fetch("https://discord.com/api/users/@me/guilds", {
+        headers: { Authorization: "Bearer " + session.token }
+      })
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (guilds) {
+          if (!guilds) return;
+          session.guilds = guilds;
+          localStorage.setItem(SESSION_KEY, JSON.stringify(session));
+          renderGuilds();
+        })
+        .catch(function () {});
+    }
+
+    function openManageDrawer(guildId, guildName) {
+      activeGuildId = guildId;
+      document.getElementById("drawerTitle").textContent = "إعدادات سيرفر: " + guildName;
+      try {
+        var raw = localStorage.getItem(CFG_PREFIX + guildId);
+        var cfg = raw ? JSON.parse(raw) : {};
+        document.getElementById("pInp").value = cfg.prefix || "!";
+        document.getElementById("mSel").value = cfg.mode || "online";
+        document.getElementById("gTog").checked = cfg.guard !== false;
+        document.getElementById("wTog").checked = cfg.welcome !== false;
+        document.getElementById("tTog").checked = cfg.tickets !== false;
+        document.getElementById("lTog").checked = cfg.logs !== false;
       } catch (e) {}
+      document.getElementById("manageDrawer").classList.add("open");
+      document.getElementById("manageDrawer").scrollIntoView({ behavior: "smooth" });
     }
 
-    function logoutDash() {
-      localStorage.removeItem(SESSION_KEY);
-      window.location.href = "index.html";
+    function closeDrawer() {
+      document.getElementById("manageDrawer").classList.remove("open");
     }
 
-    function saveCfg() {
-      localStorage.setItem(DASH_KEY, JSON.stringify({
-        prefix: document.getElementById("pInp").value,
+    function saveGuildCfg() {
+      if (!activeGuildId) return;
+      localStorage.setItem(CFG_PREFIX + activeGuildId, JSON.stringify({
+        prefix: document.getElementById("pInp").value || "!",
         mode: document.getElementById("mSel").value,
         guard: document.getElementById("gTog").checked,
         welcome: document.getElementById("wTog").checked,
@@ -146,9 +390,17 @@
         logs: document.getElementById("lTog").checked
       }));
       var st = document.getElementById("statusLine");
-      st.textContent = "تم حفظ التغييرات بنجاح.";
+      st.textContent = "تم حفظ إعدادات السيرفر بنجاح.";
       setTimeout(function () { st.textContent = ""; }, 2000);
     }
+
+    function logoutDash() {
+      localStorage.removeItem(SESSION_KEY);
+      window.location.href = "index.html";
+    }
+
+    renderGuilds();
+    refreshGuildsFromDiscord();
   </script>
 </body>
 </html>
