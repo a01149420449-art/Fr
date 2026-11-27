@@ -11,7 +11,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,600,1,0" rel="stylesheet">
 <style>
   :root {
-    --bg-page: #070916;
+    --bg-page: #070812;
     --bg-card: #0e132b;
     --bg-card-alt: #141a3a;
     --border-soft: rgba(148, 163, 184, 0.2);
@@ -77,7 +77,7 @@
   .full-span { grid-column: 1 / -1; }
   input[type="text"], input[type="number"], select, textarea {
     font-family: 'Cairo', sans-serif;
-    background: #070916;
+    background: #070812;
     color: #fff;
     border: 1px solid rgba(255, 255, 255, 0.18);
     border-radius: 12px;
@@ -189,9 +189,14 @@
     var FALLBACK_IMG = "https://i.ibb.co/0pG6tYzb/1795313824058.jpg";
 
     function getSnowflakeDate(idStr) {
-      var discordEpoch = 1420070400000n;
-      var ms = (BigInt(idStr) >> 22n) + discordEpoch;
-      return new Date(Number(ms));
+      var discordEpoch = 1420070400000;
+      var high = Math.floor(Number(idStr) / 4194304);
+      if (typeof BigInt !== "undefined") {
+        try {
+          return new Date(Number((BigInt(idStr) >> BigInt(22)) + BigInt(discordEpoch)));
+        } catch (e) {}
+      }
+      return new Date(high + discordEpoch);
     }
 
     function inspectDiscordAccount() {

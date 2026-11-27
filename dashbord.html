@@ -12,7 +12,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,600,1,0" rel="stylesheet">
 <style>
   :root {
-    --bg-page: #070916;
+    --bg-page: #070812;
     --bg-card: #0e132b;
     --bg-card-alt: #141a3a;
     --border-soft: rgba(148, 163, 184, 0.2);
@@ -21,6 +21,7 @@
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body {
     background: var(--bg-page);
+    background-image: radial-gradient(circle at 15% 10%, rgba(99, 40, 156, 0.22), transparent 42%);
     color: #f8fafc;
     font-family: 'Cairo', sans-serif;
     min-height: 100vh;
@@ -69,6 +70,44 @@
     gap: 6px;
   }
   .btn-grad { background: var(--grad-brand); }
+  .filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    background: var(--bg-card);
+    border: 1px solid var(--border-soft);
+    border-radius: 20px;
+    padding: 14px 18px;
+  }
+  .tabs-row { display: flex; gap: 8px; flex-wrap: wrap; }
+  .tab-btn {
+    font-family: 'Cairo', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 800;
+    padding: 6px 14px;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    background: rgba(255, 255, 255, 0.05);
+    color: #cbd5e1;
+    cursor: pointer;
+  }
+  .tab-btn.active {
+    background: var(--grad-brand);
+    color: #ffffff;
+    border-color: transparent;
+  }
+  .search-inp {
+    font-family: 'Cairo', sans-serif;
+    background: #070812;
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 999px;
+    padding: 7px 16px;
+    font-size: 0.88rem;
+    min-width: 220px;
+  }
   .servers-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
@@ -101,18 +140,19 @@
   }
   .srv-icon img { width: 100%; height: 100%; object-fit: cover; }
   .srv-name { font-size: 1.05rem; font-weight: 900; color: #fff; line-height: 1.3; }
+  .badges-row { display: flex; flex-wrap: wrap; gap: 6px; }
   .status-tag {
     display: inline-flex;
     align-items: center;
-    gap: 5px;
-    font-size: 0.78rem;
+    gap: 4px;
+    font-size: 0.76rem;
     font-weight: 800;
-    padding: 3px 10px;
+    padding: 2px 9px;
     border-radius: 999px;
-    width: fit-content;
   }
   .tag-linked { background: rgba(52, 211, 153, 0.16); color: #34d399; border: 1px solid rgba(52, 211, 153, 0.35); }
   .tag-unlinked { background: rgba(251, 191, 36, 0.15); color: #fbbf24; border: 1px solid rgba(251, 191, 36, 0.35); }
+  .tag-role { background: rgba(129, 140, 248, 0.16); color: #c4b5fd; border: 1px solid rgba(167, 139, 250, 0.3); }
   .srv-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: auto; }
   .srv-btn {
     flex: 1;
@@ -155,7 +195,7 @@
   }
   input[type="text"], select {
     font-family: 'Cairo', sans-serif;
-    background: #070916;
+    background: #070812;
     color: #fff;
     border: 1px solid rgba(255, 255, 255, 0.18);
     border-radius: 10px;
@@ -177,7 +217,7 @@
         </span>
       </div>
       <div style="display:flex; gap:8px; flex-wrap:wrap;">
-        <button type="button" class="btn btn-grad" onclick="refreshGuildsFast()">
+        <button type="button" class="btn btn-grad" id="syncBtn" onclick="refreshGuildsFast()">
           <span class="material-symbols-rounded">sync</span>تحديث السيرفرات
         </button>
         <a href="tools.html" class="btn"><span class="material-symbols-rounded">construction</span>Tools</a>
@@ -186,11 +226,12 @@
       </div>
     </div>
 
-    <div>
-      <h1 style="font-size:1.55rem; font-weight:900;">سيرفراتي في ديسكورد</h1>
-      <p style="color:#94a3b8; font-size:0.9rem; font-weight:700;">
-        تظهر السيرفرات التي تملك فيها صلاحية الإدارة. إذا كان السيرفر غير مربوط، اضغط على زر ربط البوت ليفتح لك رابط الربط مع تحديد ID السيرفر تلقائياً.
-      </p>
+    <div class="filter-bar">
+      <div class="tabs-row">
+        <button type="button" class="tab-btn active" id="tabManage" onclick="setFilterMode('manage')">سيرفرات الإدارة (<span id="cntManage">0</span>)</button>
+        <button type="button" class="tab-btn" id="tabAll" onclick="setFilterMode('all')">كل سيرفراتي (<span id="cntAll">0</span>)</button>
+      </div>
+      <input type="text" class="search-inp" id="searchGuildInp" placeholder="ابحث باسم السيرفر..." oninput="renderGuilds()">
     </div>
 
     <div class="manage-drawer" id="manageDrawer">
@@ -227,8 +268,8 @@
   </div>
 
   <script>
-    var SESSION_KEY = "fr_friends_oauth_session_v10";
-    var LINKED_KEY = "fr_friends_linked_guilds_v10";
+    var SESSION_KEY = "fr_friends_oauth_session_v11";
+    var LINKED_KEY = "fr_friends_linked_guilds_v11";
     var CFG_PREFIX = "fr_friends_guild_cfg_";
     var DISCORD_API = "https://discord.com/api/v10";
     var BOT_INVITE_BASE = "https://discord.com/oauth2/authorize?client_id=1571688551278583889&permissions=8&integration_type=0&scope=bot";
@@ -242,10 +283,18 @@
       window.location.href = "index.html";
     }
 
-    document.getElementById("uName").textContent = session.name || "مستخدم";
-    if (session.avatar) document.getElementById("uAvatar").src = session.avatar;
+    document.getElementById("uName").textContent = (session && session.name) ? session.name : "مستخدم";
+    if (session && session.avatar) document.getElementById("uAvatar").src = session.avatar;
 
     var activeGuildId = null;
+    var filterMode = "manage";
+
+    function setFilterMode(mode) {
+      filterMode = mode;
+      document.getElementById("tabManage").classList.toggle("active", mode === "manage");
+      document.getElementById("tabAll").classList.toggle("active", mode === "all");
+      renderGuilds();
+    }
 
     function getLinkedMap() {
       try {
@@ -266,28 +315,60 @@
       return BOT_INVITE_BASE + "&guild_id=" + encodeURIComponent(guildId) + "&disable_guild_select=true";
     }
 
+    /* حساب الصلاحيات بأمان تام بدون أخطاء BigInt على المتصفحات القديمة */
     function canManageGuild(g) {
-      if (g.owner) return true;
-      var perms = BigInt(g.permissions || "0");
-      var ADMIN = BigInt(0x8);
-      var MANAGE_GUILD = BigInt(0x20);
-      return (perms & ADMIN) === ADMIN || (perms & MANAGE_GUILD) === MANAGE_GUILD;
+      if (!g) return false;
+      if (g.owner === true) return true;
+      var rawPerm = g.permissions_new || g.permissions || "0";
+      try {
+        if (typeof BigInt !== "undefined") {
+          var p = BigInt(rawPerm);
+          var ADMIN = BigInt(8);
+          var MANAGE_GUILD = BigInt(32);
+          return (p & ADMIN) === ADMIN || (p & MANAGE_GUILD) === MANAGE_GUILD;
+        }
+      } catch (e) {}
+      var num = Number(rawPerm) || 0;
+      return (num & 8) === 8 || (num & 32) === 32;
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
     }
 
     function renderGuilds() {
       var grid = document.getElementById("serversGrid");
       grid.innerHTML = "";
-      var allGuilds = session.guilds || [];
-      var manageable = allGuilds.filter(canManageGuild);
-      var linkedMap = getLinkedMap();
 
-      if (manageable.length === 0) {
-        grid.innerHTML = "<div class='srv-card' style='grid-column:1/-1; text-align:center;'>لا توجد سيرفرات تملك فيها صلاحية الإدارة حالياً.</div>";
+      var allGuilds = (session && Array.isArray(session.guilds)) ? session.guilds : [];
+      var manageable = allGuilds.filter(canManageGuild);
+
+      document.getElementById("cntManage").textContent = manageable.length;
+      document.getElementById("cntAll").textContent = allGuilds.length;
+
+      var baseList = (filterMode === "manage" && manageable.length > 0) ? manageable : allGuilds;
+      var q = (document.getElementById("searchGuildInp").value || "").trim().toLowerCase();
+      var list = q ? baseList.filter(function (g) { return (g.name || "").toLowerCase().indexOf(q) !== -1; }) : baseList;
+
+      if (list.length === 0) {
+        grid.innerHTML =
+          "<div class='srv-card' style='grid-column:1/-1; text-align:center; padding:32px;'>" +
+            "<p style='font-size:1.05rem; font-weight:800;'>لم يتم العثور على سيرفرات مطابقة حالياً.</p>" +
+            "<p style='color:#94a3b8; font-size:0.9rem; margin-top:6px;'>اضغط على زر <strong>تحديث السيرفرات</strong> بالأعلى لجلب أحدث قائمة من حسابك.</p>" +
+          "</div>";
         return;
       }
 
-      for (var i = 0; i < manageable.length; i++) {
-        var g = manageable[i];
+      var linkedMap = getLinkedMap();
+
+      for (var i = 0; i < list.length; i++) {
+        var g = list[i];
+        var isAdmin = canManageGuild(g);
         var isLinked = Boolean(linkedMap[g.id]);
         var iconUrl = g.icon
           ? "https://cdn.discordapp.com/icons/" + g.id + "/" + g.icon + "." + (g.icon.indexOf("a_") === 0 ? "gif" : "png") + "?size=128"
@@ -299,25 +380,41 @@
 
         var iconHtml = iconUrl
           ? "<img src='" + iconUrl + "' alt=''>"
-          : "<span>" + (g.name ? g.name.charAt(0).toUpperCase() : "S") + "</span>";
+          : "<span>" + escapeHtml(g.name ? g.name.charAt(0).toUpperCase() : "S") + "</span>";
 
-        var statusHtml = isLinked
+        var roleBadge = g.owner
+          ? "<span class='status-tag tag-role'>مالك السيرفر</span>"
+          : (isAdmin ? "<span class='status-tag tag-role'>إدارة</span>" : "<span class='status-tag tag-role'>عضو</span>");
+
+        var linkBadge = isLinked
           ? "<span class='status-tag tag-linked'><span class='material-symbols-rounded' style='font-size:15px;'>check_circle</span>البوت مربوط</span>"
           : "<span class='status-tag tag-unlinked'><span class='material-symbols-rounded' style='font-size:15px;'>link_off</span>غير مربوط بالبوت</span>";
 
-        var safeName = (g.name || "").replace(/'/g, "");
-        var actionHtml = isLinked
-          ? "<button type='button' class='srv-btn btn-manage' onclick="openManageDrawer('" + g.id + "', '" + safeName + "')"><span class='material-symbols-rounded'>tune</span>إدارة السيرفر</button>" +
-            "<a href='" + inviteLink + "' target='_blank' rel='noopener' class='srv-btn btn-verify' title='فتح رابط الربط'><span class='material-symbols-rounded'>open_in_new</span></a>"
-          : "<a href='" + inviteLink + "' target='_blank' rel='noopener' class='srv-btn btn-invite' onclick="setGuildLinked('" + g.id + "', true)"><span class='material-symbols-rounded'>add_link</span>ربط البوت بالسيرفر</a>" +
-            "<button type='button' class='srv-btn btn-verify' title='تأكيد الربط' onclick="setGuildLinked('" + g.id + "', true)"><span class='material-symbols-rounded'>check</span></button>";
+        var actionHtml = "";
+        if (isLinked) {
+          actionHtml =
+            "<button type='button' class='srv-btn btn-manage' data-gid='" + g.id + "' data-gname='" + escapeHtml(g.name) + "' onclick='openDrawerFromBtn(this)'>" +
+              "<span class='material-symbols-rounded'>tune</span>إدارة السيرفر" +
+            "</button>" +
+            "<a href='" + inviteLink + "' target='_blank' rel='noopener' class='srv-btn btn-verify' title='فتح رابط الربط'>" +
+              "<span class='material-symbols-rounded'>open_in_new</span>" +
+            "</a>";
+        } else {
+          actionHtml =
+            "<a href='" + inviteLink + "' target='_blank' rel='noopener' class='srv-btn btn-invite' onclick="setGuildLinked('" + g.id + "', true)">" +
+              "<span class='material-symbols-rounded'>add_link</span>ربط البوت بالسيرفر" +
+            "</a>" +
+            "<button type='button' class='srv-btn btn-verify' title='تأكيد الربط' onclick="setGuildLinked('" + g.id + "', true)">" +
+              "<span class='material-symbols-rounded'>check</span>" +
+            "</button>";
+        }
 
         card.innerHTML =
           "<div class='srv-top'>" +
             "<div class='srv-icon'>" + iconHtml + "</div>" +
             "<div style='display:flex; flex-direction:column; gap:6px;'>" +
-              "<div class='srv-name'>" + g.name + "</div>" +
-              statusHtml +
+              "<div class='srv-name'>" + escapeHtml(g.name) + "</div>" +
+              "<div class='badges-row'>" + roleBadge + linkBadge + "</div>" +
             "</div>" +
           "</div>" +
           "<div class='srv-actions'>" + actionHtml + "</div>";
@@ -326,18 +423,33 @@
       }
     }
 
+    function openDrawerFromBtn(btn) {
+      openManageDrawer(btn.getAttribute("data-gid"), btn.getAttribute("data-gname"));
+    }
+
     function refreshGuildsFast() {
+      var btn = document.getElementById("syncBtn");
+      if (btn) btn.style.opacity = "0.7";
       fetch(DISCORD_API + "/users/@me/guilds", {
         headers: { Authorization: "Bearer " + session.token }
       })
-        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (r) {
+          if (r.status === 401) {
+            logoutDash();
+            return null;
+          }
+          return r.ok ? r.json() : null;
+        })
         .then(function (guilds) {
-          if (!guilds) return;
+          if (btn) btn.style.opacity = "1";
+          if (!Array.isArray(guilds)) return;
           session.guilds = guilds;
           localStorage.setItem(SESSION_KEY, JSON.stringify(session));
           renderGuilds();
         })
-        .catch(function () {});
+        .catch(function () {
+          if (btn) btn.style.opacity = "1";
+        });
     }
 
     function openManageDrawer(guildId, guildName) {

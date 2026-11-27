@@ -13,7 +13,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,600,1,0" rel="stylesheet">
 <style>
   :root {
-    --bg-page: #070916;
+    --bg-page: #070812;
     --bg-card: #0e132b;
     --bg-card-alt: #141a3a;
     --border-soft: rgba(148, 163, 184, 0.2);
@@ -55,7 +55,7 @@
     user-select: none;
   }
 
-  /* الهيدر البلوري المتحول لكبسولة عند النزول */
+  /* الهيدر البلوري المتحول لكبسولة عند السكرول */
   .header-dock {
     position: sticky;
     top: 0;
@@ -65,9 +65,7 @@
     transition: padding 0.35s cubic-bezier(0.22, 1, 0.36, 1);
   }
 
-  .header-dock.scrolled {
-    padding: 10px 14px 0;
-  }
+  .header-dock.scrolled { padding: 10px 14px 0; }
 
   .glass-header {
     width: 100%;
@@ -117,10 +115,7 @@
     border: 1.5px solid rgba(125, 211, 252, 0.5);
   }
 
-  .brand-lockup span {
-    font-size: 1.15rem;
-    font-weight: 900;
-  }
+  .brand-lockup span { font-size: 1.15rem; font-weight: 900; }
 
   .nav-links {
     display: flex;
@@ -669,6 +664,27 @@
     font-weight: 700;
   }
 
+  /* نافذة الدخول السريع البديلة في حال رفض المتصفح التوجيه */
+  .auth-toast {
+    position: fixed;
+    bottom: 18px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 950;
+    background: rgba(14, 19, 43, 0.96);
+    border: 1px solid rgba(56, 189, 248, 0.4);
+    border-radius: 16px;
+    padding: 12px 18px;
+    display: none;
+    align-items: center;
+    gap: 10px;
+    box-shadow: 0 16px 36px rgba(0, 0, 0, 0.6);
+    font-size: 0.9rem;
+    font-weight: 800;
+  }
+
+  .auth-toast.show { display: flex; }
+
   @media (max-width: 920px) {
     .hero-3d-banner, .about-panel-3d { flex-direction: column; text-align: center; }
     .section-tag { align-self: center; }
@@ -686,6 +702,7 @@
 <body>
 
   <div class="ios-glass-lens" id="iosGlassLens"></div>
+  <div class="auth-toast" id="authToast"><span class="material-symbols-rounded" style="color:#38bdf8;">sync</span><span id="authToastText">جاري مزامنة حساب ديسكورد...</span></div>
 
   <div class="header-dock" id="headerDock">
     <header class="glass-header">
@@ -706,7 +723,7 @@
             <img id="userChipAvatar" src="https://i.ibb.co/0pG6tYzb/1795313824058.jpg" alt="">
             <strong id="userChipName">-</strong>
           </span>
-          <button type="button" class="btn-login" id="headerLoginBtn" onclick="startDiscordOAuth()">
+          <button type="button" class="btn-login" id="headerLoginBtn" onclick="startDiscordOAuth(false)">
             <span class="material-symbols-rounded">login</span>
             تسجيل دخول
           </button>
@@ -909,6 +926,7 @@
   <script>
     var SITE_CONFIG = {
       DISCORD_CLIENT_ID: "1575653559532388513",
+      REGISTERED_REDIRECT_URI: "https://a01149420449-art.github.io/Fr/index.html",
       DISCORD_API: "https://discord.com/api/v10",
       DASHBOARD_PAGE: "dashbord.html",
       TOOLS_PAGE: "tools.html",
@@ -920,8 +938,8 @@
       LINK_3_URL: ""
     };
 
-    var SESSION_KEY = "fr_friends_oauth_session_v10";
-    var DEVS_CACHE_KEY = "fr_friends_devs_fast_v10";
+    var SESSION_KEY = "fr_friends_oauth_session_v11";
+    var DEVS_CACHE_KEY = "fr_friends_devs_fast_v11";
     var FALLBACK_IMG = "https://i.ibb.co/0pG6tYzb/1795313824058.jpg";
 
     var DEVS_DATA = [
@@ -930,24 +948,34 @@
       { key: "queen", uid: atob("MTIwNTE3NDU3ODY0MTUwMjIwOA=="), keepName: true }
     ];
 
-    /* 1. توليد رابط تسجيل الدخول تلقائياً حسب الرابط الحالي للموقع (بدون أخطاء Redirect) */
-    function getAutoOAuthUrl(goDashAfter) {
-      var cleanRedirect = window.location.origin + window.location.pathname;
-      var url = "https://discord.com/oauth2/authorize?client_id=" + SITE_CONFIG.DISCORD_CLIENT_ID +
-        "&response_type=token" +
-        "&redirect_uri=" + encodeURIComponent(cleanRedirect) +
-        "&scope=identify+guilds";
-      if (goDashAfter) {
-        url += "&state=dash";
+    function showToast(msg, autoHideMs) {
+      var t = document.getElementById("authToast");
+      var tx = document.getElementById("authToastText");
+      if (!t || !tx) return;
+      tx.textContent = msg;
+      t.classList.add("show");
+      if (autoHideMs) {
+        setTimeout(function () { t.classList.remove("show"); }, autoHideMs);
       }
-      return url;
+    }
+
+    function getExactRedirectUri() {
+      if (window.location.origin.indexOf("github.io") !== -1) {
+        return SITE_CONFIG.REGISTERED_REDIRECT_URI;
+      }
+      return window.location.origin + window.location.pathname;
     }
 
     function startDiscordOAuth(goDashAfter) {
-      window.location.href = getAutoOAuthUrl(Boolean(goDashAfter));
+      var redirectUri = getExactRedirectUri();
+      var url = "https://discord.com/oauth2/authorize?client_id=" + SITE_CONFIG.DISCORD_CLIENT_ID +
+        "&response_type=token" +
+        "&redirect_uri=" + encodeURIComponent(redirectUri) +
+        "&scope=identify+guilds";
+      if (goDashAfter) url += "&state=dash";
+      window.location.href = url;
     }
 
-    /* 2. استقبال التوكن من ديسكورد v10 وجلب البيانات بالتوازي بسرعة صاروخية */
     function handleOAuthReturn() {
       var hash = window.location.hash;
       if (!hash || hash.indexOf("access_token=") === -1) return Promise.resolve(false);
@@ -956,15 +984,20 @@
       var state = params.get("state") || "";
       if (!token) return Promise.resolve(false);
 
+      showToast("جاري تحميل حسابك وسيرفراتك...");
       var headers = { Authorization: "Bearer " + token };
+
       return Promise.all([
         fetch(SITE_CONFIG.DISCORD_API + "/users/@me", { headers: headers }).then(function (r) { return r.ok ? r.json() : null; }),
         fetch(SITE_CONFIG.DISCORD_API + "/users/@me/guilds", { headers: headers }).then(function (r) { return r.ok ? r.json() : []; })
       ])
         .then(function (res) {
           var me = res[0];
-          var guilds = res[1] || [];
-          if (!me) return false;
+          var guilds = Array.isArray(res[1]) ? res[1] : [];
+          if (!me) {
+            showToast("تعذر جلب بيانات الحساب، حاول مجدداً.", 3500);
+            return false;
+          }
 
           var ext = me.avatar && me.avatar.indexOf("a_") === 0 ? "gif" : "png";
           var avatar = me.avatar
@@ -985,9 +1018,13 @@
             window.location.href = SITE_CONFIG.DASHBOARD_PAGE;
             return true;
           }
+          showToast("تم تسجيل الدخول بنجاح ✓", 2400);
           return true;
         })
-        .catch(function () { return false; });
+        .catch(function () {
+          showToast("حدث خطأ أثناء الاتصال بديسكورد.", 3000);
+          return false;
+        });
     }
 
     function getSession() {
@@ -1025,7 +1062,6 @@
       window.location.href = SITE_CONFIG.DASHBOARD_PAGE;
     }
 
-    /* 3. جلب صور وأسماء المطورين بدون أي CORS (واجهة CORS-enabled رسمية + Cache فوري) */
     function renderDevCard(dev, info) {
       if (!info) return;
       var imgEl = document.getElementById("dev-img-" + dev.key);
@@ -1081,14 +1117,12 @@
       });
     }
 
-    /* 4. تحويل الهيدر لكبسولة دائرية عند السكرول */
     var headerDock = document.getElementById("headerDock");
     window.addEventListener("scroll", function () {
       if (window.scrollY > 36) headerDock.classList.add("scrolled");
       else headerDock.classList.remove("scrolled");
     }, { passive: true });
 
-    /* 5. عدسة اللمس الزجاجية iOS Hold */
     var glassLens = document.getElementById("iosGlassLens");
     var holdTimer = null;
     var activeHeldEl = null;
@@ -1129,7 +1163,6 @@
     document.addEventListener("pointerup", hideGlassLens);
     document.addEventListener("pointercancel", hideGlassLens);
 
-    /* 6. التفاعل باليد والماوس على البانر */
     var heroBanner = document.getElementById("heroBanner");
     var discordCube = document.getElementById("discordCube");
 
