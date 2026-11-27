@@ -6,17 +6,20 @@
 <title>FR | friends — المنصة الرسمية</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://discord.com">
+<link rel="preconnect" href="https://cdn.discordapp.com">
+<link rel="preconnect" href="https://discordlookup.mesalytic.moe">
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800;900&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,600,1,0" rel="stylesheet">
 <style>
   :root {
-    --bg-page: #090b1a;
-    --bg-card: #10142c;
-    --bg-card-alt: #151a38;
-    --border-soft: rgba(148, 163, 184, 0.18);
+    --bg-page: #070916;
+    --bg-card: #0e132b;
+    --bg-card-alt: #141a3a;
+    --border-soft: rgba(148, 163, 184, 0.2);
     --text-main: #f8fafc;
     --text-muted: #94a3b8;
-    --grad-brand: linear-gradient(135deg, #5d298c 0%, #4b479e 46%, #3a8bb3 78%, #3ec3c1 100%);
+    --grad-brand: linear-gradient(135deg, #63289c 0%, #4846a8 45%, #328ec2 80%, #2fd1c8 100%);
   }
 
   * {
@@ -32,8 +35,8 @@
     min-height: 100vh;
     background-color: var(--bg-page);
     background-image:
-      radial-gradient(circle at 15% 10%, rgba(93, 41, 140, 0.24), transparent 42%),
-      radial-gradient(circle at 85% 22%, rgba(62, 195, 193, 0.15), transparent 45%);
+      radial-gradient(circle at 12% 8%, rgba(99, 40, 156, 0.28), transparent 40%),
+      radial-gradient(circle at 88% 20%, rgba(47, 209, 200, 0.16), transparent 44%);
     color: var(--text-main);
     font-family: 'Cairo', sans-serif;
     overflow-x: hidden;
@@ -52,13 +55,14 @@
     user-select: none;
   }
 
+  /* الهيدر البلوري المتحول لكبسولة عند النزول */
   .header-dock {
     position: sticky;
     top: 0;
     z-index: 120;
     width: 100%;
     padding: 0;
-    transition: padding 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+    transition: padding 0.35s cubic-bezier(0.22, 1, 0.36, 1);
   }
 
   .header-dock.scrolled {
@@ -69,26 +73,21 @@
     width: 100%;
     max-width: 100%;
     margin: 0 auto;
-    background: rgba(12, 16, 36, 0.74);
-    backdrop-filter: blur(18px) saturate(165%);
-    -webkit-backdrop-filter: blur(18px) saturate(165%);
+    background: rgba(11, 15, 34, 0.78);
+    backdrop-filter: blur(20px) saturate(170%);
+    -webkit-backdrop-filter: blur(20px) saturate(170%);
     border-bottom: 1px solid rgba(255, 255, 255, 0.12);
-    border-radius: 0px;
-    box-shadow: 0 10px 30px rgba(3, 4, 12, 0.42);
-    transition:
-      max-width 0.42s cubic-bezier(0.22, 1, 0.36, 1),
-      border-radius 0.42s cubic-bezier(0.22, 1, 0.36, 1),
-      background 0.35s ease,
-      box-shadow 0.35s ease,
-      border-color 0.35s ease;
+    border-radius: 0;
+    box-shadow: 0 10px 30px rgba(2, 4, 12, 0.45);
+    transition: max-width 0.38s cubic-bezier(0.22, 1, 0.36, 1), border-radius 0.38s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease;
   }
 
   .header-dock.scrolled .glass-header {
     max-width: 980px;
     border-radius: 999px;
-    background: rgba(16, 20, 44, 0.85);
-    border: 1px solid rgba(125, 211, 252, 0.28);
-    box-shadow: 0 14px 36px rgba(2, 4, 14, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+    background: rgba(14, 19, 43, 0.88);
+    border: 1px solid rgba(125, 211, 252, 0.3);
+    box-shadow: 0 16px 38px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.18);
   }
 
   .header-inner {
@@ -181,7 +180,7 @@
   .btn-dash {
     background: var(--grad-brand);
     color: #ffffff;
-    box-shadow: 0 4px 14px rgba(58, 139, 179, 0.35);
+    box-shadow: 0 4px 14px rgba(50, 142, 194, 0.35);
   }
 
   .btn-dash:active { transform: scale(0.96); }
@@ -208,6 +207,7 @@
 
   .user-chip.show { display: inline-flex; }
 
+  /* عدسة اللمس الزجاجية iOS Hold */
   .ios-glass-lens {
     position: fixed;
     width: 148px;
@@ -219,15 +219,12 @@
     top: 0;
     transform: translate(-50%, -50%) scale(0.35);
     opacity: 0;
-    background: radial-gradient(circle at 32% 28%, rgba(255, 255, 255, 0.36), rgba(125, 211, 252, 0.14) 55%, rgba(93, 41, 140, 0.18) 100%);
+    background: radial-gradient(circle at 32% 28%, rgba(255, 255, 255, 0.36), rgba(125, 211, 252, 0.14) 55%, rgba(99, 40, 156, 0.18) 100%);
     backdrop-filter: blur(12px) brightness(1.18) saturate(160%);
     -webkit-backdrop-filter: blur(12px) brightness(1.18) saturate(160%);
     border: 1.5px solid rgba(255, 255, 255, 0.55);
-    box-shadow:
-      0 18px 40px rgba(0, 0, 0, 0.45),
-      inset 0 2px 10px rgba(255, 255, 255, 0.65),
-      inset 0 -6px 14px rgba(56, 189, 248, 0.25);
-    transition: opacity 0.22s ease, transform 0.26s cubic-bezier(0.34, 1.56, 0.64, 1);
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45), inset 0 2px 10px rgba(255, 255, 255, 0.65);
+    transition: opacity 0.2s ease, transform 0.24s cubic-bezier(0.34, 1.56, 0.64, 1);
   }
 
   .ios-glass-lens.active {
@@ -236,7 +233,7 @@
   }
 
   .hold-target {
-    transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+    transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
     user-select: none;
   }
 
@@ -257,13 +254,10 @@
   .hero-3d-banner {
     position: relative;
     border-radius: 28px;
-    background: linear-gradient(180deg, #5d298c 0%, #4b479e 42%, #3a8bb3 74%, #3ec3c1 100%);
+    background: var(--grad-brand);
     padding: clamp(28px, 4.5vw, 52px);
     color: #ffffff;
-    box-shadow:
-      0 12px 0 #2e1f63,
-      0 24px 48px rgba(0, 0, 0, 0.45),
-      inset 0 2px 6px rgba(255, 255, 255, 0.32);
+    box-shadow: 0 12px 0 #2b1d5e, 0 24px 48px rgba(0, 0, 0, 0.45), inset 0 2px 6px rgba(255, 255, 255, 0.32);
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -273,10 +267,7 @@
     cursor: grab;
     overflow: hidden;
     touch-action: pan-y;
-    user-select: none;
   }
-
-  .hero-3d-banner:active { cursor: grabbing; }
 
   .spotlight {
     position: absolute;
@@ -338,7 +329,7 @@
 
   .hero-btn-primary {
     background: #ffffff;
-    color: #2e1f63;
+    color: #2b1d5e;
     box-shadow: 0 6px 0 #cbd5e1;
   }
 
@@ -348,8 +339,6 @@
     border: 1.5px solid rgba(255, 255, 255, 0.4);
     box-shadow: 0 6px 0 rgba(15, 23, 42, 0.35);
   }
-
-  .hero-btn-primary:hover, .hero-btn-ghost:hover { transform: translateY(-2px); }
 
   .discord-cube-3d {
     position: relative;
@@ -364,10 +353,7 @@
     flex-shrink: 0;
     transform: translateZ(55px) rotate(-4deg);
     transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1);
-    box-shadow:
-      10px 12px 0 #2e3494,
-      0 22px 36px rgba(7, 8, 18, 0.45),
-      inset 0 2px 5px rgba(255, 255, 255, 0.45);
+    box-shadow: 10px 12px 0 #2e3494, 0 22px 36px rgba(7, 8, 18, 0.45), inset 0 2px 5px rgba(255, 255, 255, 0.45);
   }
 
   .discord-cube-3d.pop { transform: translateZ(75px) scale(1.14) rotate(6deg); }
@@ -532,10 +518,7 @@
     align-items: center;
     gap: 10px;
     box-shadow: 0 6px 0 #2e1f63, 0 14px 26px rgba(58, 139, 179, 0.3);
-    transition: transform 0.18s ease;
   }
-
-  .tools-open-btn:hover { transform: translateY(-2px); }
 
   .devs-grid {
     display: grid;
@@ -634,7 +617,6 @@
     align-items: center;
     justify-content: center;
     gap: 8px;
-    transition: background 0.2s ease;
   }
 
   .dm-link:hover { background: var(--grad-brand); }
@@ -688,10 +670,7 @@
   }
 
   @media (max-width: 920px) {
-    .hero-3d-banner, .about-panel-3d {
-      flex-direction: column;
-      text-align: center;
-    }
+    .hero-3d-banner, .about-panel-3d { flex-direction: column; text-align: center; }
     .section-tag { align-self: center; }
     .hero-cta-row { justify-content: center; }
     .features-grid, .devs-grid { grid-template-columns: repeat(2, 1fr); }
@@ -811,7 +790,7 @@
           </div>
           <h2 class="section-heading">أدوات ديسكورد وكشف الحسابات</h2>
           <p class="section-desc">
-            فحص حسابات ديسكورد، استخراج تاريخ الإنشاء والشارات، حاسبة الصلاحيات، مولد Embed JSON، وكشف حسابات الفريق.
+            فحص حسابات ديسكورد الفوري، استخراج تاريخ الإنشاء والشارات، حاسبة الصلاحيات، مولد Embed JSON، وتوقيت ديسكورد.
           </p>
         </div>
         <a href="tools.html" class="tools-open-btn">
@@ -921,7 +900,7 @@
 
       <div class="footer-bottom">
         <span>© 2026 FR | friends</span>
-        <span>النظام نشط</span>
+        <span>Discord API v10 • نظام فائق السرعة</span>
       </div>
     </footer>
 
@@ -929,7 +908,8 @@
 
   <script>
     var SITE_CONFIG = {
-      DISCORD_OAUTH_URL: "https://discord.com/oauth2/authorize?client_id=1575653559532388513&response_type=token&redirect_uri=https%3A%2F%2Fa01149420449-art.github.io%2FFr%2Findex.html&scope=guilds+identify",
+      DISCORD_CLIENT_ID: "1575653559532388513",
+      DISCORD_API: "https://discord.com/api/v10",
       DASHBOARD_PAGE: "dashbord.html",
       TOOLS_PAGE: "tools.html",
       LINK_1_TEXT: "",
@@ -940,7 +920,8 @@
       LINK_3_URL: ""
     };
 
-    var SESSION_KEY = "fr_friends_oauth_session_v6";
+    var SESSION_KEY = "fr_friends_oauth_session_v10";
+    var DEVS_CACHE_KEY = "fr_friends_devs_fast_v10";
     var FALLBACK_IMG = "https://i.ibb.co/0pG6tYzb/1795313824058.jpg";
 
     var DEVS_DATA = [
@@ -949,153 +930,64 @@
       { key: "queen", uid: atob("MTIwNTE3NDU3ODY0MTUwMjIwOA=="), keepName: true }
     ];
 
-    var headerDock = document.getElementById("headerDock");
-    window.addEventListener("scroll", function () {
-      if (window.scrollY > 36) {
-        headerDock.classList.add("scrolled");
-      } else {
-        headerDock.classList.remove("scrolled");
+    /* 1. توليد رابط تسجيل الدخول تلقائياً حسب الرابط الحالي للموقع (بدون أخطاء Redirect) */
+    function getAutoOAuthUrl(goDashAfter) {
+      var cleanRedirect = window.location.origin + window.location.pathname;
+      var url = "https://discord.com/oauth2/authorize?client_id=" + SITE_CONFIG.DISCORD_CLIENT_ID +
+        "&response_type=token" +
+        "&redirect_uri=" + encodeURIComponent(cleanRedirect) +
+        "&scope=identify+guilds";
+      if (goDashAfter) {
+        url += "&state=dash";
       }
-    }, { passive: true });
-
-    var glassLens = document.getElementById("iosGlassLens");
-    var holdTimer = null;
-    var activeHeldEl = null;
-
-    function showGlassLens(x, y, target) {
-      glassLens.style.left = x + "px";
-      glassLens.style.top = y + "px";
-      glassLens.classList.add("active");
-      if (target) {
-        activeHeldEl = target;
-        target.classList.add("is-held");
-      }
+      return url;
     }
 
-    function hideGlassLens() {
-      clearTimeout(holdTimer);
-      glassLens.classList.remove("active");
-      if (activeHeldEl) {
-        activeHeldEl.classList.remove("is-held");
-        activeHeldEl = null;
-      }
+    function startDiscordOAuth(goDashAfter) {
+      window.location.href = getAutoOAuthUrl(Boolean(goDashAfter));
     }
 
-    document.addEventListener("pointerdown", function (e) {
-      if (e.target.closest("a, button, input, select")) return;
-      var card = e.target.closest(".hold-target");
-      var startX = e.clientX;
-      var startY = e.clientY;
-      holdTimer = setTimeout(function () {
-        showGlassLens(startX, startY, card);
-      }, 220);
-    }, { passive: true });
-
-    document.addEventListener("pointermove", function (e) {
-      if (glassLens.classList.contains("active")) {
-        glassLens.style.left = e.clientX + "px";
-        glassLens.style.top = e.clientY + "px";
-      }
-    }, { passive: true });
-
-    document.addEventListener("pointerup", hideGlassLens);
-    document.addEventListener("pointercancel", hideGlassLens);
-
-    function loadDevViaJsonp(dev) {
-      var cbName = "fr_cb_" + dev.key + "_" + Math.floor(Math.random() * 100000);
-      window[cbName] = function (res) {
-        try {
-          var u = (res && res.data) ? res.data : res;
-          if (u) {
-            var imgEl = document.getElementById("dev-img-" + dev.key);
-            var nameEl = document.getElementById("dev-name-" + dev.key);
-            var avatarUrl = (u.avatar && u.avatar.link) ? u.avatar.link : (u.avatarURL || "");
-            if (!avatarUrl && u.avatar && typeof u.avatar === "string") {
-              var ext = u.avatar.indexOf("a_") === 0 ? "gif" : "png";
-              avatarUrl = "https://cdn.discordapp.com/avatars/" + dev.uid + "/" + u.avatar + "." + ext + "?size=256";
-            }
-            if (imgEl && avatarUrl) {
-              imgEl.src = avatarUrl;
-            }
-            if (nameEl && !dev.keepName && (u.global_name || u.username)) {
-              nameEl.textContent = u.global_name || u.username;
-            }
-          }
-        } catch (err) {}
-        delete window[cbName];
-      };
-
-      var script = document.createElement("script");
-      script.src = "https://japi.rest/discord/v1/user/" + dev.uid + "?callback=" + cbName;
-      script.async = true;
-      script.onerror = function () {
-        delete window[cbName];
-      };
-      document.body.appendChild(script);
-    }
-
-    function syncAllDevsNoCors() {
-      for (var i = 0; i < DEVS_DATA.length; i++) {
-        var dev = DEVS_DATA[i];
-        var dm = document.getElementById("dev-dm-" + dev.key);
-        if (dm) dm.href = "https://discord.com/users/" + dev.uid;
-        loadDevViaJsonp(dev);
-      }
-    }
-
-    function applyCustomLinks() {
-      var items = [
-        { text: SITE_CONFIG.LINK_1_TEXT, url: SITE_CONFIG.LINK_1_URL, id: "customLink1" },
-        { text: SITE_CONFIG.LINK_2_TEXT, url: SITE_CONFIG.LINK_2_URL, id: "customLink2" },
-        { text: SITE_CONFIG.LINK_3_TEXT, url: SITE_CONFIG.LINK_3_URL, id: "customLink3" }
-      ];
-      for (var i = 0; i < items.length; i++) {
-        var el = document.getElementById(items[i].id);
-        if (el && items[i].url && items[i].url.trim() !== "") {
-          el.href = items[i].url.trim();
-          el.querySelector("span:last-child").textContent = items[i].text || "رابط";
-          el.style.display = "inline-flex";
-        }
-      }
-    }
-
-    function startDiscordOAuth() {
-      window.location.href = SITE_CONFIG.DISCORD_OAUTH_URL;
-    }
-
+    /* 2. استقبال التوكن من ديسكورد v10 وجلب البيانات بالتوازي بسرعة صاروخية */
     function handleOAuthReturn() {
       var hash = window.location.hash;
-      if (!hash || hash.indexOf("access_token=") === -1) return Promise.resolve();
+      if (!hash || hash.indexOf("access_token=") === -1) return Promise.resolve(false);
       var params = new URLSearchParams(hash.substring(1));
       var token = params.get("access_token");
-      if (!token) return Promise.resolve();
+      var state = params.get("state") || "";
+      if (!token) return Promise.resolve(false);
 
+      var headers = { Authorization: "Bearer " + token };
       return Promise.all([
-        fetch("https://discord.com/api/users/@me", {
-          headers: { Authorization: "Bearer " + token }
-        }).then(function (r) { return r.ok ? r.json() : null; }),
-        fetch("https://discord.com/api/users/@me/guilds", {
-          headers: { Authorization: "Bearer " + token }
-        }).then(function (r) { return r.ok ? r.json() : []; })
+        fetch(SITE_CONFIG.DISCORD_API + "/users/@me", { headers: headers }).then(function (r) { return r.ok ? r.json() : null; }),
+        fetch(SITE_CONFIG.DISCORD_API + "/users/@me/guilds", { headers: headers }).then(function (r) { return r.ok ? r.json() : []; })
       ])
-        .then(function (results) {
-          var me = results[0];
-          var guilds = results[1] || [];
-          if (!me) return;
+        .then(function (res) {
+          var me = res[0];
+          var guilds = res[1] || [];
+          if (!me) return false;
+
           var ext = me.avatar && me.avatar.indexOf("a_") === 0 ? "gif" : "png";
           var avatar = me.avatar
             ? "https://cdn.discordapp.com/avatars/" + me.id + "/" + me.avatar + "." + ext + "?size=128"
             : FALLBACK_IMG;
+
           localStorage.setItem(SESSION_KEY, JSON.stringify({
             id: me.id,
             name: me.global_name || me.username,
             avatar: avatar,
             token: token,
-            guilds: guilds
+            guilds: guilds,
+            ts: Date.now()
           }));
+
           history.replaceState(null, "", window.location.pathname + window.location.search);
+          if (state === "dash") {
+            window.location.href = SITE_CONFIG.DASHBOARD_PAGE;
+            return true;
+          }
+          return true;
         })
-        .catch(function () {});
+        .catch(function () { return false; });
     }
 
     function getSession() {
@@ -1127,12 +1019,117 @@
 
     function goToDashboardPage() {
       if (!getSession()) {
-        startDiscordOAuth();
+        startDiscordOAuth(true);
         return;
       }
       window.location.href = SITE_CONFIG.DASHBOARD_PAGE;
     }
 
+    /* 3. جلب صور وأسماء المطورين بدون أي CORS (واجهة CORS-enabled رسمية + Cache فوري) */
+    function renderDevCard(dev, info) {
+      if (!info) return;
+      var imgEl = document.getElementById("dev-img-" + dev.key);
+      var nameEl = document.getElementById("dev-name-" + dev.key);
+      if (imgEl && info.avatar) imgEl.src = info.avatar;
+      if (nameEl && !dev.keepName && info.name) nameEl.textContent = info.name;
+    }
+
+    function fetchDevCorsFree(dev) {
+      return fetch("https://discordlookup.mesalytic.moe/v1/user/" + dev.uid, { mode: "cors" })
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (u) {
+          if (!u) return null;
+          var av = (u.avatar && u.avatar.link) ? u.avatar.link : "";
+          var nm = u.global_name || u.username || "";
+          return (av || nm) ? { avatar: av, name: nm } : null;
+        })
+        .catch(function () { return null; });
+    }
+
+    function syncAllDevsFast() {
+      for (var i = 0; i < DEVS_DATA.length; i++) {
+        var dm = document.getElementById("dev-dm-" + DEVS_DATA[i].key);
+        if (dm) dm.href = "https://discord.com/users/" + DEVS_DATA[i].uid;
+      }
+
+      try {
+        var cachedRaw = localStorage.getItem(DEVS_CACHE_KEY);
+        if (cachedRaw) {
+          var cached = JSON.parse(cachedRaw);
+          if (cached && cached.map) {
+            for (var j = 0; j < DEVS_DATA.length; j++) {
+              renderDevCard(DEVS_DATA[j], cached.map[DEVS_DATA[j].key]);
+            }
+            if (Date.now() - cached.ts < 600000) return;
+          }
+        }
+      } catch (e) {}
+
+      Promise.all(DEVS_DATA.map(function (d) {
+        return fetchDevCorsFree(d).then(function (res) {
+          renderDevCard(d, res);
+          return [d.key, res];
+        });
+      })).then(function (pairs) {
+        var map = {};
+        for (var k = 0; k < pairs.length; k++) {
+          if (pairs[k][1]) map[pairs[k][0]] = pairs[k][1];
+        }
+        if (Object.keys(map).length > 0) {
+          localStorage.setItem(DEVS_CACHE_KEY, JSON.stringify({ ts: Date.now(), map: map }));
+        }
+      });
+    }
+
+    /* 4. تحويل الهيدر لكبسولة دائرية عند السكرول */
+    var headerDock = document.getElementById("headerDock");
+    window.addEventListener("scroll", function () {
+      if (window.scrollY > 36) headerDock.classList.add("scrolled");
+      else headerDock.classList.remove("scrolled");
+    }, { passive: true });
+
+    /* 5. عدسة اللمس الزجاجية iOS Hold */
+    var glassLens = document.getElementById("iosGlassLens");
+    var holdTimer = null;
+    var activeHeldEl = null;
+
+    function showGlassLens(x, y, target) {
+      glassLens.style.left = x + "px";
+      glassLens.style.top = y + "px";
+      glassLens.classList.add("active");
+      if (target) {
+        activeHeldEl = target;
+        target.classList.add("is-held");
+      }
+    }
+
+    function hideGlassLens() {
+      clearTimeout(holdTimer);
+      glassLens.classList.remove("active");
+      if (activeHeldEl) {
+        activeHeldEl.classList.remove("is-held");
+        activeHeldEl = null;
+      }
+    }
+
+    document.addEventListener("pointerdown", function (e) {
+      if (e.target.closest("a, button, input, select")) return;
+      var card = e.target.closest(".hold-target");
+      var sx = e.clientX, sy = e.clientY;
+      holdTimer = setTimeout(function () { showGlassLens(sx, sy, card); }, 200);
+    }, { passive: true });
+
+    document.addEventListener("pointermove", function (e) {
+      if (glassLens.classList.contains("active")) {
+        glassLens.style.left = e.clientX + "px";
+        glassLens.style.top = e.clientY + "px";
+      }
+    }, { passive: true });
+
+    document.addEventListener("pointerup", hideGlassLens);
+    document.addEventListener("pointercancel", hideGlassLens);
+
+    /* 6. التفاعل باليد والماوس على البانر */
     var heroBanner = document.getElementById("heroBanner");
     var discordCube = document.getElementById("discordCube");
 
@@ -1185,14 +1182,25 @@
     }, { passive: true });
     heroBanner.addEventListener("touchend", resetTilt);
 
-    applyCustomLinks();
-    handleOAuthReturn().then(function () {
-      refreshAuthUI();
-      if (getSession() && window.location.search.indexOf("goto=dash") !== -1) {
-        window.location.href = SITE_CONFIG.DASHBOARD_PAGE;
+    function applyCustomLinks() {
+      var items = [
+        { text: SITE_CONFIG.LINK_1_TEXT, url: SITE_CONFIG.LINK_1_URL, id: "customLink1" },
+        { text: SITE_CONFIG.LINK_2_TEXT, url: SITE_CONFIG.LINK_2_URL, id: "customLink2" },
+        { text: SITE_CONFIG.LINK_3_TEXT, url: SITE_CONFIG.LINK_3_URL, id: "customLink3" }
+      ];
+      for (var i = 0; i < items.length; i++) {
+        var el = document.getElementById(items[i].id);
+        if (el && items[i].url && items[i].url.trim() !== "") {
+          el.href = items[i].url.trim();
+          el.querySelector("span:last-child").textContent = items[i].text || "رابط";
+          el.style.display = "inline-flex";
+        }
       }
-    });
-    syncAllDevsNoCors();
+    }
+
+    applyCustomLinks();
+    handleOAuthReturn().then(refreshAuthUI);
+    syncAllDevsFast();
   </script>
 </body>
 </html>

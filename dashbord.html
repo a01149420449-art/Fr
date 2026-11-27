@@ -4,15 +4,19 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>لوحة التحكم • FR | friends</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://discord.com">
+<link rel="preconnect" href="https://cdn.discordapp.com">
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800;900&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,600,1,0" rel="stylesheet">
 <style>
   :root {
-    --bg-page: #090b1a;
-    --bg-card: #10142c;
-    --bg-card-alt: #151a38;
-    --border-soft: rgba(148, 163, 184, 0.18);
-    --grad-brand: linear-gradient(135deg, #5d298c 0%, #4b479e 46%, #3a8bb3 78%, #3ec3c1 100%);
+    --bg-page: #070916;
+    --bg-card: #0e132b;
+    --bg-card-alt: #141a3a;
+    --border-soft: rgba(148, 163, 184, 0.2);
+    --grad-brand: linear-gradient(135deg, #63289c 0%, #4846a8 45%, #328ec2 80%, #2fd1c8 100%);
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body {
@@ -23,10 +27,10 @@
     padding: 20px 16px 40px;
   }
   .material-symbols-rounded { font-size: 20px; vertical-align: middle; }
-  .wrap { max-width: 1100px; margin: 0 auto; display: flex; flex-direction: column; gap: 22px; }
+  .wrap { max-width: 1120px; margin: 0 auto; display: flex; flex-direction: column; gap: 22px; }
   .top-bar {
-    background: rgba(16, 20, 44, 0.85);
-    backdrop-filter: blur(16px);
+    background: rgba(14, 19, 43, 0.88);
+    backdrop-filter: blur(18px);
     border: 1px solid rgba(255, 255, 255, 0.14);
     border-radius: 999px;
     padding: 12px 22px;
@@ -65,13 +69,6 @@
     gap: 6px;
   }
   .btn-grad { background: var(--grad-brand); }
-  .section-head {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 10px;
-  }
   .servers-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
@@ -82,16 +79,12 @@
     border: 1.5px solid var(--border-soft);
     border-radius: 24px;
     padding: 20px;
-    box-shadow: 0 9px 0 #050712;
+    box-shadow: 0 9px 0 #04050e;
     display: flex;
     flex-direction: column;
     gap: 14px;
   }
-  .srv-top {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-  }
+  .srv-top { display: flex; align-items: center; gap: 12px; }
   .srv-icon {
     width: 54px;
     height: 54px;
@@ -148,7 +141,7 @@
     border: 1.5px solid rgba(56, 189, 248, 0.35);
     border-radius: 26px;
     padding: 24px;
-    box-shadow: 0 10px 0 #050712;
+    box-shadow: 0 10px 0 #04050e;
   }
   .manage-drawer.open { display: block; }
   .cfg-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin-top: 16px; }
@@ -162,7 +155,7 @@
   }
   input[type="text"], select {
     font-family: 'Cairo', sans-serif;
-    background: #090b1a;
+    background: #070916;
     color: #fff;
     border: 1px solid rgba(255, 255, 255, 0.18);
     border-radius: 10px;
@@ -184,8 +177,8 @@
         </span>
       </div>
       <div style="display:flex; gap:8px; flex-wrap:wrap;">
-        <button type="button" class="btn btn-grad" onclick="refreshGuildsFromDiscord()">
-          <span class="material-symbols-rounded">sync</span>مزامنة السيرفرات
+        <button type="button" class="btn btn-grad" onclick="refreshGuildsFast()">
+          <span class="material-symbols-rounded">sync</span>تحديث السيرفرات
         </button>
         <a href="tools.html" class="btn"><span class="material-symbols-rounded">construction</span>Tools</a>
         <a href="index.html" class="btn"><span class="material-symbols-rounded">home</span>الرئيسية</a>
@@ -193,13 +186,11 @@
       </div>
     </div>
 
-    <div class="section-head">
-      <div>
-        <h1 style="font-size:1.55rem; font-weight:900;">سيرفراتي في ديسكورد</h1>
-        <p style="color:#94a3b8; font-size:0.9rem; font-weight:700;">
-          تظهر هنا السيرفرات التي تملك فيها صلاحية الإدارة. إذا لم يكن البوت مربوطاً سيظهر لك زر ربط مباشر للسيرفر.
-        </p>
-      </div>
+    <div>
+      <h1 style="font-size:1.55rem; font-weight:900;">سيرفراتي في ديسكورد</h1>
+      <p style="color:#94a3b8; font-size:0.9rem; font-weight:700;">
+        تظهر السيرفرات التي تملك فيها صلاحية الإدارة. إذا كان السيرفر غير مربوط، اضغط على زر ربط البوت ليفتح لك رابط الربط مع تحديد ID السيرفر تلقائياً.
+      </p>
     </div>
 
     <div class="manage-drawer" id="manageDrawer">
@@ -236,9 +227,10 @@
   </div>
 
   <script>
-    var SESSION_KEY = "fr_friends_oauth_session_v6";
-    var LINKED_KEY = "fr_friends_linked_guilds_v1";
+    var SESSION_KEY = "fr_friends_oauth_session_v10";
+    var LINKED_KEY = "fr_friends_linked_guilds_v10";
     var CFG_PREFIX = "fr_friends_guild_cfg_";
+    var DISCORD_API = "https://discord.com/api/v10";
     var BOT_INVITE_BASE = "https://discord.com/oauth2/authorize?client_id=1571688551278583889&permissions=8&integration_type=0&scope=bot";
 
     var session = null;
@@ -268,16 +260,6 @@
       map[guildId] = state;
       localStorage.setItem(LINKED_KEY, JSON.stringify(map));
       renderGuilds();
-    }
-
-    function checkGuildWidgetStatus(guildId) {
-      return fetch("https://discord.com/api/guilds/" + guildId + "/widget.json")
-        .then(function (r) {
-          if (r.ok) {
-            setGuildLinked(guildId, true);
-          }
-        })
-        .catch(function () {});
     }
 
     function buildInviteUrlForGuild(guildId) {
@@ -323,9 +305,10 @@
           ? "<span class='status-tag tag-linked'><span class='material-symbols-rounded' style='font-size:15px;'>check_circle</span>البوت مربوط</span>"
           : "<span class='status-tag tag-unlinked'><span class='material-symbols-rounded' style='font-size:15px;'>link_off</span>غير مربوط بالبوت</span>";
 
+        var safeName = (g.name || "").replace(/'/g, "");
         var actionHtml = isLinked
-          ? "<button type='button' class='srv-btn btn-manage' onclick="openManageDrawer('" + g.id + "', '" + g.name.replace(/'/g, "") + "')"><span class='material-symbols-rounded'>tune</span>إدارة السيرفر</button>" +
-            "<a href='" + inviteLink + "' target='_blank' rel='noopener' class='srv-btn btn-verify' title='إعادة فتح رابط الربط'><span class='material-symbols-rounded'>open_in_new</span></a>"
+          ? "<button type='button' class='srv-btn btn-manage' onclick="openManageDrawer('" + g.id + "', '" + safeName + "')"><span class='material-symbols-rounded'>tune</span>إدارة السيرفر</button>" +
+            "<a href='" + inviteLink + "' target='_blank' rel='noopener' class='srv-btn btn-verify' title='فتح رابط الربط'><span class='material-symbols-rounded'>open_in_new</span></a>"
           : "<a href='" + inviteLink + "' target='_blank' rel='noopener' class='srv-btn btn-invite' onclick="setGuildLinked('" + g.id + "', true)"><span class='material-symbols-rounded'>add_link</span>ربط البوت بالسيرفر</a>" +
             "<button type='button' class='srv-btn btn-verify' title='تأكيد الربط' onclick="setGuildLinked('" + g.id + "', true)"><span class='material-symbols-rounded'>check</span></button>";
 
@@ -340,12 +323,11 @@
           "<div class='srv-actions'>" + actionHtml + "</div>";
 
         grid.appendChild(card);
-        if (!isLinked) checkGuildWidgetStatus(g.id);
       }
     }
 
-    function refreshGuildsFromDiscord() {
-      fetch("https://discord.com/api/users/@me/guilds", {
+    function refreshGuildsFast() {
+      fetch(DISCORD_API + "/users/@me/guilds", {
         headers: { Authorization: "Bearer " + session.token }
       })
         .then(function (r) { return r.ok ? r.json() : null; })
@@ -400,7 +382,7 @@
     }
 
     renderGuilds();
-    refreshGuildsFromDiscord();
+    refreshGuildsFast();
   </script>
 </body>
 </html>

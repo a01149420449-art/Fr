@@ -4,15 +4,18 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Tools (BETA) • FR | friends</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://discordlookup.mesalytic.moe">
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800;900&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,600,1,0" rel="stylesheet">
 <style>
   :root {
-    --bg-page: #090b1a;
-    --bg-card: #10142c;
-    --bg-card-alt: #151a38;
-    --border-soft: rgba(148, 163, 184, 0.18);
-    --grad-brand: linear-gradient(135deg, #5d298c 0%, #4b479e 46%, #3a8bb3 78%, #3ec3c1 100%);
+    --bg-page: #070916;
+    --bg-card: #0e132b;
+    --bg-card-alt: #141a3a;
+    --border-soft: rgba(148, 163, 184, 0.2);
+    --grad-brand: linear-gradient(135deg, #63289c 0%, #4846a8 45%, #328ec2 80%, #2fd1c8 100%);
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body {
@@ -25,8 +28,8 @@
   .material-symbols-rounded { font-size: 20px; vertical-align: middle; }
   .wrap { max-width: 1080px; margin: 0 auto; display: flex; flex-direction: column; gap: 22px; }
   .top-bar {
-    background: rgba(16, 20, 44, 0.85);
-    backdrop-filter: blur(16px);
+    background: rgba(14, 19, 43, 0.88);
+    backdrop-filter: blur(18px);
     border: 1px solid rgba(255, 255, 255, 0.14);
     border-radius: 999px;
     padding: 12px 22px;
@@ -66,7 +69,7 @@
     border: 1.5px solid var(--border-soft);
     border-radius: 24px;
     padding: 24px;
-    box-shadow: 0 9px 0 #050712;
+    box-shadow: 0 9px 0 #04050e;
     display: flex;
     flex-direction: column;
     gap: 12px;
@@ -74,7 +77,7 @@
   .full-span { grid-column: 1 / -1; }
   input[type="text"], input[type="number"], select, textarea {
     font-family: 'Cairo', sans-serif;
-    background: #090b1a;
+    background: #070916;
     color: #fff;
     border: 1px solid rgba(255, 255, 255, 0.18);
     border-radius: 12px;
@@ -93,10 +96,10 @@
     border: 1px solid rgba(56, 189, 248, 0.25);
   }
   .lookup-result.show { display: flex; }
-  .lookup-result img { width: 68px; height: 68px; border-radius: 20px; object-fit: cover; background: #070812; }
+  .lookup-result img { width: 72px; height: 72px; border-radius: 20px; object-fit: cover; background: #070812; }
   .perm-item { display: flex; align-items: center; justify-content: space-between; font-size: 0.92rem; }
   .code-out {
-    background: #070812;
+    background: #050712;
     padding: 12px;
     border-radius: 12px;
     font-family: monospace;
@@ -126,10 +129,10 @@
     <div class="grid">
       <div class="tool-card full-span">
         <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px;">
-          <h2><span class="material-symbols-rounded">person_search</span> كشف حسابات ديسكورد (Discord Account Lookup)</h2>
+          <h2><span class="material-symbols-rounded">person_search</span> كشف حسابات ديسكورد (بدون حظر CORS)</h2>
           <span class="beta-tag">BETA</span>
         </div>
-        <p style="color:#94a3b8; font-size:0.9rem;">ضع User ID لأي حساب ديسكورد لاستخراج الاسم، الصورة، تاريخ إنشاء الحساب بدقة (Snowflake)، ورابط الحساب.</p>
+        <p style="color:#94a3b8; font-size:0.9rem;">أدخل User ID لأي حساب ديسكورد لاستخراج الاسم، الصورة، تاريخ إنشاء الحساب بدقة (Snowflake)، ورابط الحساب فوراً.</p>
         <div class="inline-row">
           <input type="text" id="lookupIdInput" placeholder="أدخل Discord User ID">
           <button type="button" class="btn" onclick="inspectDiscordAccount()">كشف الحساب</button>
@@ -173,10 +176,10 @@
         <h2><span class="material-symbols-rounded">data_object</span> مولّد Embed JSON للبوت</h2>
         <div class="inline-row">
           <input type="text" id="embTitle" placeholder="عنوان الرسالة" oninput="buildEmbed()">
-          <input type="text" id="embColor" value="#5d298c" placeholder="لون HEX" oninput="buildEmbed()">
+          <input type="text" id="embColor" value="#63289c" placeholder="لون HEX" oninput="buildEmbed()">
         </div>
         <textarea id="embDesc" rows="2" placeholder="محتوى رسالة الـ Embed" oninput="buildEmbed()"></textarea>
-        <div class="code-out" id="embOut">{"title":"","description":"","color":6105484}</div>
+        <div class="code-out" id="embOut">{"title":"","description":"","color":6498460}</div>
         <button type="button" class="btn" onclick="copyText('embOut')">نسخ JSON</button>
       </div>
     </div>
@@ -206,29 +209,19 @@
       document.getElementById("lkProfileLink").href = "https://discord.com/users/" + raw;
       document.getElementById("lookupBox").classList.add("show");
 
-      var cb = "lk_cb_" + Math.floor(Math.random() * 100000);
-      window[cb] = function (res) {
-        try {
-          var u = (res && res.data) ? res.data : res;
-          if (u) {
-            if (u.global_name || u.username) {
-              document.getElementById("lkName").textContent = u.global_name || u.username;
-              document.getElementById("lkTag").textContent = "@" + (u.username || raw);
-            }
-            var av = (u.avatar && u.avatar.link) ? u.avatar.link : (u.avatarURL || "");
-            if (!av && u.avatar && typeof u.avatar === "string") {
-              var ext = u.avatar.indexOf("a_") === 0 ? "gif" : "png";
-              av = "https://cdn.discordapp.com/avatars/" + raw + "/" + u.avatar + "." + ext + "?size=256";
-            }
-            if (av) document.getElementById("lkAvatar").src = av;
+      fetch("https://discordlookup.mesalytic.moe/v1/user/" + raw, { mode: "cors" })
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (u) {
+          if (!u) return;
+          if (u.global_name || u.username) {
+            document.getElementById("lkName").textContent = u.global_name || u.username;
+            document.getElementById("lkTag").textContent = "@" + (u.username || raw);
           }
-        } catch (e) {}
-        delete window[cb];
-      };
-      var s = document.createElement("script");
-      s.src = "https://japi.rest/discord/v1/user/" + raw + "?callback=" + cb;
-      s.async = true;
-      document.body.appendChild(s);
+          if (u.avatar && u.avatar.link) {
+            document.getElementById("lkAvatar").src = u.avatar.link;
+          }
+        })
+        .catch(function () {});
     }
 
     function buildInviteLink() {
@@ -255,7 +248,7 @@
     function buildEmbed() {
       var hex = document.getElementById("embColor").value.replace("#", "");
       var dec = parseInt(hex, 16);
-      if (isNaN(dec)) dec = 6105484;
+      if (isNaN(dec)) dec = 6498460;
       document.getElementById("embOut").textContent = JSON.stringify({
         title: document.getElementById("embTitle").value,
         description: document.getElementById("embDesc").value,
