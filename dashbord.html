@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>لوحة التحكم • FR | friends</title>
+<title>لوحة التحكم الاحترافية • FR | friends</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://discord.com">
@@ -21,14 +21,17 @@
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body {
     background: var(--bg-page);
-    background-image: radial-gradient(circle at 15% 10%, rgba(99, 40, 156, 0.22), transparent 42%);
+    background-image:
+      radial-gradient(circle at 12% 8%, rgba(99, 40, 156, 0.24), transparent 42%),
+      radial-gradient(circle at 88% 18%, rgba(47, 209, 200, 0.14), transparent 44%);
     color: #f8fafc;
     font-family: 'Cairo', sans-serif;
     min-height: 100vh;
-    padding: 20px 16px 40px;
+    padding: 20px 16px 48px;
   }
   .material-symbols-rounded { font-size: 20px; vertical-align: middle; }
-  .wrap { max-width: 1120px; margin: 0 auto; display: flex; flex-direction: column; gap: 22px; }
+  .wrap { max-width: 1140px; margin: 0 auto; display: flex; flex-direction: column; gap: 22px; }
+
   .top-bar {
     background: rgba(14, 19, 43, 0.88);
     backdrop-filter: blur(18px);
@@ -54,6 +57,7 @@
     color: #a7f3d0;
   }
   .user-pill img { width: 26px; height: 26px; border-radius: 50%; object-fit: cover; }
+
   .btn {
     font-family: 'Cairo', sans-serif;
     font-weight: 800;
@@ -68,8 +72,55 @@
     display: inline-flex;
     align-items: center;
     gap: 6px;
+    transition: transform 0.15s ease;
   }
-  .btn-grad { background: var(--grad-brand); }
+  .btn:hover { transform: translateY(-1px); }
+  .btn-grad { background: var(--grad-brand); box-shadow: 0 4px 14px rgba(50, 142, 194, 0.3); }
+
+  /* بطاقة توكن الشبكة السنوي */
+  .net-token-banner {
+    background: linear-gradient(135deg, #101633 0%, #171f47 100%);
+    border: 1.5px solid rgba(56, 189, 248, 0.32);
+    border-radius: 24px;
+    padding: 18px 22px;
+    box-shadow: 0 8px 0 #04050e;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+  }
+  .token-meta { display: flex; flex-direction: column; gap: 4px; flex: 1; min-width: 240px; }
+  .token-title { font-size: 1rem; font-weight: 900; color: #ffffff; display: flex; align-items: center; gap: 6px; }
+  .token-sub { font-size: 0.84rem; color: #94a3b8; font-weight: 700; }
+  .token-code {
+    font-family: monospace;
+    font-size: 0.82rem;
+    color: #38bdf8;
+    background: #060711;
+    padding: 7px 12px;
+    border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    word-break: break-all;
+    margin-top: 4px;
+  }
+
+  /* شريط الإحصائيات والفلترة */
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+  }
+  .stat-card {
+    background: var(--bg-card);
+    border: 1.5px solid var(--border-soft);
+    border-radius: 20px;
+    padding: 16px 20px;
+    box-shadow: 0 7px 0 #04050e;
+  }
+  .stat-card span { display: block; font-size: 0.82rem; color: #94a3b8; font-weight: 700; }
+  .stat-card strong { font-size: 1.45rem; font-weight: 900; color: #ffffff; }
+
   .filter-bar {
     display: flex;
     flex-wrap: wrap;
@@ -93,11 +144,7 @@
     color: #cbd5e1;
     cursor: pointer;
   }
-  .tab-btn.active {
-    background: var(--grad-brand);
-    color: #ffffff;
-    border-color: transparent;
-  }
+  .tab-btn.active { background: var(--grad-brand); color: #ffffff; border-color: transparent; }
   .search-inp {
     font-family: 'Cairo', sans-serif;
     background: #070812;
@@ -108,6 +155,7 @@
     font-size: 0.88rem;
     min-width: 220px;
   }
+
   .servers-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
@@ -202,8 +250,8 @@
     padding: 9px 12px;
   }
   .row { display: flex; align-items: center; justify-content: space-between; font-weight: 700; font-size: 0.92rem; }
-  @media (max-width: 900px) { .servers-grid { grid-template-columns: repeat(2, 1fr); } }
-  @media (max-width: 620px) { .servers-grid, .cfg-grid { grid-template-columns: 1fr; } }
+  @media (max-width: 900px) { .servers-grid, .stats-grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 620px) { .servers-grid, .cfg-grid, .stats-grid { grid-template-columns: 1fr; } }
 </style>
 </head>
 <body>
@@ -226,10 +274,39 @@
       </div>
     </div>
 
+    <!-- توكن الشبكة السنوي المتجدد للحساب -->
+    <div class="net-token-banner">
+      <div class="token-meta">
+        <div class="token-title"><span class="material-symbols-rounded" style="color:#34d399;">verified_user</span>توكن الشبكة الخاص بحسابك (صلاحية سنة كاملة + تجديد تلقائي)</div>
+        <div class="token-sub" id="tokenExpiryInfo">جاري التحقق من صلاحية التوكن...</div>
+        <div class="token-code" id="netTokenDisplay">-</div>
+      </div>
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <button type="button" class="btn" onclick="copyNetToken()"><span class="material-symbols-rounded">content_copy</span>نسخ التوكن</button>
+        <button type="button" class="btn btn-grad" onclick="renewNetworkTokenNow()"><span class="material-symbols-rounded">autorenew</span>إعادة إصدار لمدة سنة</button>
+      </div>
+    </div>
+
+    <!-- إحصائيات سريعة -->
+    <div class="stats-grid">
+      <div class="stat-card">
+        <span>إجمالي سيرفراتي</span>
+        <strong id="statTotal">0</strong>
+      </div>
+      <div class="stat-card">
+        <span>سيرفرات الإدارة</span>
+        <strong id="statManage" style="color:#38bdf8;">0</strong>
+      </div>
+      <div class="stat-card">
+        <span>السيرفرات المربوطة بالبوت</span>
+        <strong id="statLinked" style="color:#34d399;">0</strong>
+      </div>
+    </div>
+
     <div class="filter-bar">
       <div class="tabs-row">
-        <button type="button" class="tab-btn active" id="tabManage" onclick="setFilterMode('manage')">سيرفرات الإدارة (<span id="cntManage">0</span>)</button>
-        <button type="button" class="tab-btn" id="tabAll" onclick="setFilterMode('all')">كل سيرفراتي (<span id="cntAll">0</span>)</button>
+        <button type="button" class="tab-btn active" id="tabManage" onclick="setFilterMode('manage')">سيرفرات الإدارة</button>
+        <button type="button" class="tab-btn" id="tabAll" onclick="setFilterMode('all')">كل سيرفراتي</button>
       </div>
       <input type="text" class="search-inp" id="searchGuildInp" placeholder="ابحث باسم السيرفر..." oninput="renderGuilds()">
     </div>
@@ -268,11 +345,13 @@
   </div>
 
   <script>
-    var SESSION_KEY = "fr_friends_oauth_session_v12";
-    var LINKED_KEY = "fr_friends_linked_guilds_v12";
+    var SESSION_KEY = "fr_friends_oauth_session_v13";
+    var NET_TOKEN_KEY = "fr_friends_net_token_1y";
+    var LINKED_KEY = "fr_friends_linked_guilds_v13";
     var CFG_PREFIX = "fr_friends_guild_cfg_";
     var DISCORD_API = "https://discord.com/api/v10";
     var BOT_INVITE_BASE = "https://discord.com/oauth2/authorize?client_id=1571688551278583889&permissions=8&integration_type=0&scope=bot";
+    var ONE_YEAR_MS = 365 * 24 * 60 * 60 * 1000;
 
     var session = null;
     try {
@@ -285,6 +364,68 @@
 
     document.getElementById("uName").textContent = (session && session.name) ? session.name : "مستخدم";
     if (session && session.avatar) document.getElementById("uAvatar").src = session.avatar;
+
+    function issueNetworkToken(accountId) {
+      var now = Date.now();
+      var randPart = Math.random().toString(36).substring(2, 12) + Math.random().toString(36).substring(2, 12);
+      var payload = (accountId || "guest") + ":" + now + ":" + randPart;
+      var enc = "";
+      try { enc = btoa(unescape(encodeURIComponent(payload))).replace(/=/g, ""); }
+      catch (e) { enc = randPart; }
+
+      var obj = {
+        accountId: accountId || "guest",
+        netToken: "FRNET_1Y_" + enc,
+        issuedAt: now,
+        expiresAt: now + ONE_YEAR_MS
+      };
+
+      try {
+        var map = JSON.parse(localStorage.getItem(NET_TOKEN_KEY) || "{}");
+        map[obj.accountId] = obj;
+        localStorage.setItem(NET_TOKEN_KEY, JSON.stringify(map));
+      } catch (e) {}
+
+      if (session) {
+        session.netToken = obj.netToken;
+        session.expiresAt = obj.expiresAt;
+        localStorage.setItem(SESSION_KEY, JSON.stringify(session));
+      }
+      return obj;
+    }
+
+    function ensureAccountNetworkToken() {
+      var accId = (session && session.id) ? session.id : "guest";
+      try {
+        var map = JSON.parse(localStorage.getItem(NET_TOKEN_KEY) || "{}");
+        var rec = map[accId];
+        if (!rec || Date.now() >= rec.expiresAt - (15 * 24 * 60 * 60 * 1000)) {
+          rec = issueNetworkToken(accId);
+        }
+        renderTokenBanner(rec);
+      } catch (e) {
+        renderTokenBanner(issueNetworkToken(accId));
+      }
+    }
+
+    function renderTokenBanner(rec) {
+      if (!rec) return;
+      document.getElementById("netTokenDisplay").textContent = rec.netToken;
+      var expDate = new Date(rec.expiresAt);
+      document.getElementById("tokenExpiryInfo").textContent =
+        "صالح حتى: " + expDate.toLocaleDateString("ar-EG") + " • يتجدد تلقائياً كل سنة";
+    }
+
+    function renewNetworkTokenNow() {
+      var accId = (session && session.id) ? session.id : "guest";
+      var fresh = issueNetworkToken(accId);
+      renderTokenBanner(fresh);
+    }
+
+    function copyNetToken() {
+      var txt = document.getElementById("netTokenDisplay").textContent;
+      if (navigator.clipboard) navigator.clipboard.writeText(txt);
+    }
 
     var activeGuildId = null;
     var filterMode = "manage";
@@ -346,9 +487,12 @@
 
       var allGuilds = (session && Array.isArray(session.guilds)) ? session.guilds : [];
       var manageable = allGuilds.filter(canManageGuild);
+      var linkedMap = getLinkedMap();
 
-      document.getElementById("cntManage").textContent = manageable.length;
-      document.getElementById("cntAll").textContent = allGuilds.length;
+      var linkedCount = allGuilds.filter(function (g) { return Boolean(linkedMap[g.id]); }).length;
+      document.getElementById("statTotal").textContent = allGuilds.length;
+      document.getElementById("statManage").textContent = manageable.length;
+      document.getElementById("statLinked").textContent = linkedCount;
 
       var baseList = (filterMode === "manage") ? manageable : allGuilds;
       var q = (document.getElementById("searchGuildInp").value || "").trim().toLowerCase();
@@ -362,8 +506,6 @@
           "</div>";
         return;
       }
-
-      var linkedMap = getLinkedMap();
 
       for (var i = 0; i < list.length; i++) {
         var g = list[i];
@@ -492,6 +634,7 @@
       window.location.href = "index.html";
     }
 
+    ensureAccountNetworkToken();
     renderGuilds();
     refreshGuildsFast();
   </script>

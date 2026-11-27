@@ -55,7 +55,6 @@
     user-select: none;
   }
 
-  /* الهيدر البلوري المتحول لكبسولة عند السكرول */
   .header-dock {
     position: sticky;
     top: 0;
@@ -202,7 +201,6 @@
 
   .user-chip.show { display: inline-flex; }
 
-  /* عدسة اللمس الزجاجية iOS Hold */
   .ios-glass-lens {
     position: fixed;
     width: 148px;
@@ -916,7 +914,7 @@
 
       <div class="footer-bottom">
         <span>© 2026 FR | friends</span>
-        <span>Discord API v10 • نظام فائق السرعة</span>
+        <span>Network Token • جلسة سنوية متجددة</span>
       </div>
     </footer>
 
@@ -937,8 +935,10 @@
       LINK_3_URL: ""
     };
 
-    var SESSION_KEY = "fr_friends_oauth_session_v12";
-    var DEVS_CACHE_KEY = "fr_friends_devs_fast_v12";
+    var SESSION_KEY = "fr_friends_oauth_session_v13";
+    var NET_TOKEN_KEY = "fr_friends_net_token_1y";
+    var DEVS_CACHE_KEY = "fr_friends_devs_fast_v13";
+    var ONE_YEAR_MS = 365 * 24 * 60 * 60 * 1000;
     var FALLBACK_IMG = "https://i.ibb.co/0pG6tYzb/1795313824058.jpg";
 
     var DEVS_DATA = [
@@ -946,6 +946,46 @@
       { key: "designer", uid: atob("MTU1NzM3NTk4NjA5NjU0MTcwNw=="), keepName: false },
       { key: "queen", uid: atob("MTIwNTE3NDU3ODY0MTUwMjIwOA=="), keepName: true }
     ];
+
+    /* توكن شبكة لكل حساب صالح لمدة سنة كاملة ويتجدد تلقائياً قبل الانتهاء */
+    function issueNetworkToken(accountId) {
+      var now = Date.now();
+      var randPart = Math.random().toString(36).substring(2, 12) + Math.random().toString(36).substring(2, 12);
+      var rawPayload = (accountId || "guest") + ":" + now + ":" + randPart;
+      var encoded = "";
+      try { encoded = btoa(unescape(encodeURIComponent(rawPayload))).replace(/=/g, ""); }
+      catch (e) { encoded = randPart; }
+
+      var tokenObj = {
+        accountId: accountId || "guest",
+        netToken: "FRNET_1Y_" + encoded,
+        issuedAt: now,
+        expiresAt: now + ONE_YEAR_MS
+      };
+
+      try {
+        var allTokens = JSON.parse(localStorage.getItem(NET_TOKEN_KEY) || "{}");
+        allTokens[tokenObj.accountId] = tokenObj;
+        localStorage.setItem(NET_TOKEN_KEY, JSON.stringify(allTokens));
+      } catch (e) {}
+      return tokenObj;
+    }
+
+    function getValidNetworkToken(accountId) {
+      if (!accountId) return null;
+      try {
+        var allTokens = JSON.parse(localStorage.getItem(NET_TOKEN_KEY) || "{}");
+        var rec = allTokens[accountId];
+        if (!rec) return issueNetworkToken(accountId);
+        // تجديد تلقائي إذا تبقى أقل من 15 يوماً أو انتهت السنة
+        if (Date.now() >= rec.expiresAt - (15 * 24 * 60 * 60 * 1000)) {
+          return issueNetworkToken(accountId);
+        }
+        return rec;
+      } catch (e) {
+        return issueNetworkToken(accountId);
+      }
+    }
 
     function showToast(msg, autoHideMs) {
       var t = document.getElementById("authToast");
@@ -965,7 +1005,6 @@
       return window.location.origin + window.location.pathname;
     }
 
-    /* يفتح OAuth2 في نافذة أو صفحة كاملة بحيث لا يتعطل الدخول أبداً */
     function startDiscordOAuth(goDashAfter) {
       var redirectUri = getExactRedirectUri();
       var url = "https://discord.com/oauth2/authorize?client_id=" + SITE_CONFIG.DISCORD_CLIENT_ID +
@@ -979,7 +1018,6 @@
       window.location.href = url;
     }
 
-    /* استخراج التوكن من hash أو query وتخزين الجلسة فوراً ثم الانتقال للداشبورد */
     function handleOAuthReturn() {
       var rawHash = window.location.hash || "";
       var rawSearch = window.location.search || "";
@@ -998,7 +1036,7 @@
 
       if (!token) return Promise.resolve(false);
 
-      showToast("جاري الدخول ومزامنة السيرفرات...");
+      showToast("جاري الدخول وإصدار توكن الشبكة السنوي...");
       var headers = { Authorization: "Bearer " + token };
 
       return Promise.all([
@@ -1021,11 +1059,15 @@
             avatar = "https://cdn.discordapp.com/avatars/" + me.id + "/" + me.avatar + "." + ext + "?size=128";
           }
 
+          var netTok = issueNetworkToken(userId);
+
           localStorage.setItem(SESSION_KEY, JSON.stringify({
             id: userId,
             name: userName,
             avatar: avatar,
             token: token,
+            netToken: netTok.netToken,
+            expiresAt: netTok.expiresAt,
             guilds: guilds,
             ts: Date.now()
           }));
@@ -1044,7 +1086,7 @@
             window.location.href = SITE_CONFIG.DASHBOARD_PAGE;
             return true;
           }
-          showToast("تم تسجيل الدخول بنجاح ✓", 2200);
+          showToast("تم تسجيل الدخول وتفعيل توكن السنة ✓", 2400);
           return true;
         });
     }
@@ -1052,7 +1094,19 @@
     function getSession() {
       try {
         var raw = localStorage.getItem(SESSION_KEY);
-        return raw ? JSON.parse(raw) : null;
+        if (!raw) return null;
+        var s = JSON.parse(raw);
+        if (!s || !s.token) return null;
+        if (s.expiresAt && Date.now() > s.expiresAt) {
+          // تجديد تلقائي لمدة سنة إضافية عند العودة
+          var renewed = issueNetworkToken(s.id);
+          s.netToken = renewed.netToken;
+          s.expiresAt = renewed.expiresAt;
+          localStorage.setItem(SESSION_KEY, JSON.stringify(s));
+        } else if (s.id) {
+          getValidNetworkToken(s.id);
+        }
+        return s;
       } catch (e) {
         return null;
       }
