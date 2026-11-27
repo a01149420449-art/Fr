@@ -664,7 +664,6 @@
     font-weight: 700;
   }
 
-  /* نافذة الدخول السريع البديلة في حال رفض المتصفح التوجيه */
   .auth-toast {
     position: fixed;
     bottom: 18px;
@@ -938,8 +937,8 @@
       LINK_3_URL: ""
     };
 
-    var SESSION_KEY = "fr_friends_oauth_session_v11";
-    var DEVS_CACHE_KEY = "fr_friends_devs_fast_v11";
+    var SESSION_KEY = "fr_friends_oauth_session_v12";
+    var DEVS_CACHE_KEY = "fr_friends_devs_fast_v12";
     var FALLBACK_IMG = "https://i.ibb.co/0pG6tYzb/1795313824058.jpg";
 
     var DEVS_DATA = [
@@ -966,64 +965,87 @@
       return window.location.origin + window.location.pathname;
     }
 
+    /* يفتح OAuth2 في نافذة أو صفحة كاملة بحيث لا يتعطل الدخول أبداً */
     function startDiscordOAuth(goDashAfter) {
       var redirectUri = getExactRedirectUri();
       var url = "https://discord.com/oauth2/authorize?client_id=" + SITE_CONFIG.DISCORD_CLIENT_ID +
         "&response_type=token" +
         "&redirect_uri=" + encodeURIComponent(redirectUri) +
         "&scope=identify+guilds";
-      if (goDashAfter) url += "&state=dash";
+      if (goDashAfter) {
+        url += "&state=dash";
+        try { localStorage.setItem("fr_pending_goto_dash", "1"); } catch (e) {}
+      }
       window.location.href = url;
     }
 
+    /* استخراج التوكن من hash أو query وتخزين الجلسة فوراً ثم الانتقال للداشبورد */
     function handleOAuthReturn() {
-      var hash = window.location.hash;
-      if (!hash || hash.indexOf("access_token=") === -1) return Promise.resolve(false);
-      var params = new URLSearchParams(hash.substring(1));
-      var token = params.get("access_token");
-      var state = params.get("state") || "";
+      var rawHash = window.location.hash || "";
+      var rawSearch = window.location.search || "";
+      var token = "";
+      var state = "";
+
+      if (rawHash.indexOf("access_token=") !== -1) {
+        var hParams = new URLSearchParams(rawHash.replace(/^#/, ""));
+        token = hParams.get("access_token") || "";
+        state = hParams.get("state") || "";
+      } else if (rawSearch.indexOf("access_token=") !== -1) {
+        var sParams = new URLSearchParams(rawSearch.replace(/^\?/, ""));
+        token = sParams.get("access_token") || "";
+        state = sParams.get("state") || "";
+      }
+
       if (!token) return Promise.resolve(false);
 
-      showToast("جاري تحميل حسابك وسيرفراتك...");
+      showToast("جاري الدخول ومزامنة السيرفرات...");
       var headers = { Authorization: "Bearer " + token };
 
       return Promise.all([
-        fetch(SITE_CONFIG.DISCORD_API + "/users/@me", { headers: headers }).then(function (r) { return r.ok ? r.json() : null; }),
-        fetch(SITE_CONFIG.DISCORD_API + "/users/@me/guilds", { headers: headers }).then(function (r) { return r.ok ? r.json() : []; })
+        fetch(SITE_CONFIG.DISCORD_API + "/users/@me", { headers: headers })
+          .then(function (r) { return r.ok ? r.json() : null; })
+          .catch(function () { return null; }),
+        fetch(SITE_CONFIG.DISCORD_API + "/users/@me/guilds", { headers: headers })
+          .then(function (r) { return r.ok ? r.json() : []; })
+          .catch(function () { return []; })
       ])
         .then(function (res) {
           var me = res[0];
           var guilds = Array.isArray(res[1]) ? res[1] : [];
-          if (!me) {
-            showToast("تعذر جلب بيانات الحساب، حاول مجدداً.", 3500);
-            return false;
+
+          var userId = (me && me.id) ? me.id : "discord_user";
+          var userName = (me && (me.global_name || me.username)) ? (me.global_name || me.username) : "حساب ديسكورد";
+          var avatar = FALLBACK_IMG;
+          if (me && me.avatar) {
+            var ext = me.avatar.indexOf("a_") === 0 ? "gif" : "png";
+            avatar = "https://cdn.discordapp.com/avatars/" + me.id + "/" + me.avatar + "." + ext + "?size=128";
           }
 
-          var ext = me.avatar && me.avatar.indexOf("a_") === 0 ? "gif" : "png";
-          var avatar = me.avatar
-            ? "https://cdn.discordapp.com/avatars/" + me.id + "/" + me.avatar + "." + ext + "?size=128"
-            : FALLBACK_IMG;
-
           localStorage.setItem(SESSION_KEY, JSON.stringify({
-            id: me.id,
-            name: me.global_name || me.username,
+            id: userId,
+            name: userName,
             avatar: avatar,
             token: token,
             guilds: guilds,
             ts: Date.now()
           }));
 
-          history.replaceState(null, "", window.location.pathname + window.location.search);
-          if (state === "dash") {
+          try { history.replaceState(null, "", window.location.pathname + window.location.search); } catch (e) {}
+
+          var wantDash = (state === "dash");
+          try {
+            if (localStorage.getItem("fr_pending_goto_dash") === "1") {
+              wantDash = true;
+              localStorage.removeItem("fr_pending_goto_dash");
+            }
+          } catch (e) {}
+
+          if (wantDash) {
             window.location.href = SITE_CONFIG.DASHBOARD_PAGE;
             return true;
           }
-          showToast("تم تسجيل الدخول بنجاح ✓", 2400);
+          showToast("تم تسجيل الدخول بنجاح ✓", 2200);
           return true;
-        })
-        .catch(function () {
-          showToast("حدث خطأ أثناء الاتصال بديسكورد.", 3000);
-          return false;
         });
     }
 

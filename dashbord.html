@@ -268,8 +268,8 @@
   </div>
 
   <script>
-    var SESSION_KEY = "fr_friends_oauth_session_v11";
-    var LINKED_KEY = "fr_friends_linked_guilds_v11";
+    var SESSION_KEY = "fr_friends_oauth_session_v12";
+    var LINKED_KEY = "fr_friends_linked_guilds_v12";
     var CFG_PREFIX = "fr_friends_guild_cfg_";
     var DISCORD_API = "https://discord.com/api/v10";
     var BOT_INVITE_BASE = "https://discord.com/oauth2/authorize?client_id=1571688551278583889&permissions=8&integration_type=0&scope=bot";
@@ -315,7 +315,6 @@
       return BOT_INVITE_BASE + "&guild_id=" + encodeURIComponent(guildId) + "&disable_guild_select=true";
     }
 
-    /* حساب الصلاحيات بأمان تام بدون أخطاء BigInt على المتصفحات القديمة */
     function canManageGuild(g) {
       if (!g) return false;
       if (g.owner === true) return true;
@@ -351,15 +350,15 @@
       document.getElementById("cntManage").textContent = manageable.length;
       document.getElementById("cntAll").textContent = allGuilds.length;
 
-      var baseList = (filterMode === "manage" && manageable.length > 0) ? manageable : allGuilds;
+      var baseList = (filterMode === "manage") ? manageable : allGuilds;
       var q = (document.getElementById("searchGuildInp").value || "").trim().toLowerCase();
       var list = q ? baseList.filter(function (g) { return (g.name || "").toLowerCase().indexOf(q) !== -1; }) : baseList;
 
       if (list.length === 0) {
         grid.innerHTML =
           "<div class='srv-card' style='grid-column:1/-1; text-align:center; padding:32px;'>" +
-            "<p style='font-size:1.05rem; font-weight:800;'>لم يتم العثور على سيرفرات مطابقة حالياً.</p>" +
-            "<p style='color:#94a3b8; font-size:0.9rem; margin-top:6px;'>اضغط على زر <strong>تحديث السيرفرات</strong> بالأعلى لجلب أحدث قائمة من حسابك.</p>" +
+            "<p style='font-size:1.05rem; font-weight:800;'>لا توجد سيرفرات في هذا التصنيف حالياً.</p>" +
+            "<p style='color:#94a3b8; font-size:0.9rem; margin-top:6px;'>جرب التبديل إلى <strong>كل سيرفراتي</strong> أو اضغط على <strong>تحديث السيرفرات</strong>.</p>" +
           "</div>";
         return;
       }
